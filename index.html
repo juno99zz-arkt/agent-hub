@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121312">
+<meta name="theme-color" content="#1e3a2b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AI 허브">
@@ -315,87 +315,208 @@
     .toast{bottom:calc(24px + env(safe-area-inset-bottom));max-width:calc(100% - 32px);text-align:center}
   }
 
-  /* ═══ 테마: '워크플로 캔버스' (참고: ssaengcho-tip 링크 페이지, 2026-11-22) ═══
-     밝은 종이색 바탕 · 점 격자 캔버스 판 · 흰 카드(14px) · 고정폭 라벨 + 색 네모 · 검은 알약 탭 · 분류별 파스텔 색 */
+  /* ═══ 테마: '도시 노선도' (참고: dreamina 영상 JUNO AGENT HUB, 2026-11-29) ═══
+     크림 종이 바탕 · 짙은 숲색 머리띠 · 라임 강조 · 고정폭 대문자 라벨 · 1.5px 먹선 · 각진 모서리(6px)
+     분류 = 노선: 01 생활(주홍) · 02 업무(파랑) · 03 투자(겨자) · 04 자기계발(청록) · 05 시스템(올리브) */
   :root{
-    --bg:#121312; --canvas:#191a19; --dotc:#2a2c29; --surface:#1e201e; --raised:#252725;
-    --line:#2c2f2c; --line-2:#383b37;
-    --text:#eef0ec; --muted:#a3a7a1; --dim:#7a7e78;
-    --ink:#2c2f2c; --ink-2:#383b37; --ink-fg:#ffffff;
-    --accent:#5c9ff8; --ok:#4cc36a; --warn:#f6b81a; --err:#f27397; --idle:#6f736e;
+    --bg:#efebe0; --canvas:#f5f2e9; --surface:#fbf9f3; --raised:#ebe6d8;
+    --line:rgba(27,31,26,.14); --line-2:rgba(27,31,26,.28); --ink-line:#1b1f1a;
+    --text:#1b1f1a; --muted:#4a5047; --dim:#7a7f74;
+    --forest:#1e3a2b; --forest-2:#2a4a38; --lime:#c8e64c; --lime-ink:#1e3a2b;
+    --accent:#1e3a2b; --ok:#4f8f2f; --warn:#d0861a; --err:#d8432f; --idle:#a3a596;
     --shadow:none;
+    --ink:#1e3a2b; --ink-2:#2a4a38; --ink-fg:#ffffff;
+    --l-life:#e2553b; --l-work:#3d6fd8; --l-invest:#e0a92e; --l-grow:#2a9d8f; --l-sys:#7a9a3a;
     --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     --mono:"DM Mono","Pretendard Variable",ui-monospace,Menlo,monospace;
-    color-scheme:dark;
+    color-scheme:light;
   }
-  body{letter-spacing:-.01em}
+  body{letter-spacing:-.01em;background:var(--bg)}
+  .eyebrow{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-  /* 분류 색 — 잎·하늘·포도·해·귤 */
-  .c-life{--c:#4cc36a;--cb:rgba(76,195,106,.14)} .c-work{--c:#5c9ff8;--cb:rgba(92,159,248,.14)} .c-invest{--c:#a78bfa;--cb:rgba(167,139,250,.16)}
-  .c-grow{--c:#f6b81a;--cb:rgba(246,184,26,.14)} .c-sys{--c:#ff9a5c;--cb:rgba(255,154,92,.14)}
+  /* 분류 색 = 노선 색 */
+  .c-life{--c:var(--l-life);--cb:rgba(226,85,59,.12)} .c-work{--c:var(--l-work);--cb:rgba(61,111,216,.12)} .c-invest{--c:#b8861a;--cb:rgba(224,169,46,.16)}
+  .c-grow{--c:var(--l-grow);--cb:rgba(42,157,143,.13)} .c-sys{--c:#5f7d27;--cb:rgba(122,154,58,.15)}
 
-  /* 점 격자 캔버스 판 */
-  .grp,.ops-d{background-color:var(--canvas);background-image:radial-gradient(var(--dotc) 1.2px,transparent 1.3px);background-size:16px 16px;border-radius:22px;padding:14px 18px 20px}
-  .grp{margin-top:20px} .grp:first-child{margin-top:16px}
-  .grp>h2{border-bottom:0;padding:0 2px 12px;font:400 13px var(--mono);color:var(--muted);letter-spacing:0}
-  .grp>h2::before{width:9px;height:9px;border-radius:2px}
-  .grp>h2 small{font:400 13px var(--mono);color:var(--dim)}
+  /* 머리띠 */
+  header{background:var(--forest);border-bottom:0;color:#fff}
+  .nav{height:52px}
+  .brand{gap:12px;font:500 15px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .brand .jm{display:grid;place-items:center;width:28px;height:28px;border-radius:4px;background:var(--lime);color:var(--forest);font:700 16px var(--mono)}
+  .brand .crumb{font:400 12px var(--sans);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.62);padding-left:14px;border-left:1px solid rgba(255,255,255,.22)}
+  .nav-right{color:rgba(255,255,255,.7)}
+  .nav-right a:hover{color:#fff}
+  .guide-btn{height:30px;padding:0 12px;border-radius:4px;background:var(--lime);color:var(--forest);font-weight:600}
+  .nav-right a.guide-btn:hover{color:var(--forest);background:#d6f06a;opacity:1}
+  .nav-right .demo{font:500 11px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.55)}
 
-  /* 흰 카드 */
-  .grid{gap:10px}
-  .card{height:auto;min-height:64px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;box-shadow:var(--shadow);transition:border-color .15s var(--ease),transform .15s var(--ease)}
-  .card:hover,.card.sel{background:var(--surface);border-color:var(--line-2)}
-  .card.sel{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
-  .card .name{font-size:15px;font-weight:600}
-  .card .acts{opacity:1}
-  .act:hover{background:var(--raised)}
-  .ic{width:36px;height:36px;border-radius:10px}
-  .card:hover .ic,.card.sel .ic{--ring:var(--surface)}
+  /* 제목 + 계기판 */
+  .head{align-items:flex-end;padding:24px 0 16px;gap:16px 32px}
+  .head .ttl .eyebrow{display:block;margin-bottom:6px}
+  h1{font-size:32px;line-height:40px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1 small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:-.01em}
+  .head-r{align-items:flex-end;gap:8px 20px}
+  .summary{gap:0}
+  .ctr{display:flex;flex-direction:column;align-items:flex-start;padding:0 20px;border-left:1.5px solid var(--line-2);min-width:88px}
+  .ctr b{font:500 30px/34px var(--mono);color:var(--text);letter-spacing:-.02em}
+  .ctr span{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
+  .ctr.bad b{color:var(--err)}
+  .upd{font:400 11px var(--mono);color:var(--dim);align-self:flex-end}
 
-  /* 관제 판 */
-  .ops-d{margin:16px 0 4px;padding:14px 18px 18px}
-  .ops-d>summary{font:400 13px var(--mono);padding:0 2px}
-  .ops-d[open]>summary{padding-bottom:12px}
-  .box{border-radius:14px;border-color:var(--line);padding:16px 18px}
-  .box h2{font-size:15px;font-weight:600}
-  .pill{font:500 11px var(--mono);color:var(--err);border:1px solid color-mix(in srgb,var(--err) 55%,transparent);border-radius:999px;padding:0 7px;text-transform:uppercase}
+  /* 노선도 + 전광판 */
+  .metro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch}
+  .panel{background:var(--surface);border:1.5px solid var(--ink-line);border-radius:6px;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 14px;border-bottom:1.5px solid var(--ink-line);font-size:14px;font-weight:700}
+  .panel-h .eyebrow{font-size:10px}
+  .panel-h.dark{background:var(--forest);color:#fff;border-bottom-color:var(--forest)}
+  .panel-h.dark .eyebrow{color:rgba(255,255,255,.6)}
+  .map-scroll{position:relative;flex:1;overflow-x:auto;background-color:#eef0e4;
+    background-image:linear-gradient(rgba(27,31,26,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(27,31,26,.06) 1px,transparent 1px);background-size:24px 24px}
+  #metroMap{display:block;width:100%;min-width:860px;height:auto}
+  #metroMap .stn{cursor:pointer}
+  #metroMap .stn:focus{outline:none}
+  #metroMap .stn:focus-visible .ring,#metroMap .stn:hover .ring{opacity:1}
+  #metroMap .ring{opacity:0;transition:opacity .15s var(--ease)}
+  #metroMap .stn.sel .ring{opacity:1}
+  #metroMap .slbl{font:600 13px var(--sans);fill:#262a24;paint-order:stroke;stroke:#eef0e4;stroke-width:5px;stroke-linejoin:round}
+  #metroMap .stn:hover .slbl{fill:#000}
+  #metroMap .tagt{font:700 12.5px var(--sans);fill:#fff}
+  #metroMap .bub{font:600 13px var(--sans);fill:#1b1f1a}
+  #metroMap .mono{font:500 10.5px var(--mono);letter-spacing:.12em;fill:#5a6055}
+  #metroMap .pulse{animation:pulse 1.6s var(--ease) infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+  #metroMap .bot{animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 14px;border-top:1.5px solid var(--ink-line);font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .legend i{width:20px;height:4px;border-radius:2px;background:var(--lc)}
+  .legend b{font:500 11px var(--mono);color:var(--text)}
+  .legend .r{margin-left:auto;font:400 11px var(--mono);color:var(--dim)}
 
-  /* 검은 알약 분류 탭 */
-  .tabs{display:flex;width:max-content;max-width:100%;gap:4px;margin:8px auto 0;padding:6px;background:var(--ink);border:0;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.14);position:sticky;top:64px;z-index:8}
-  .tabs button{padding:8px 14px;border-radius:11px;color:#c9ccc6;font-size:14px;font-weight:500}
+  /* 전광판 */
+  .board-b{flex:1;padding:16px 16px 12px;display:flex;flex-direction:column;gap:4px}
+  .ltag{display:flex;align-items:center;gap:10px}
+  .ltag .lb{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:3px;background:var(--lc);color:#fff;font:500 11px var(--mono);letter-spacing:.04em}
+  .ltag .lb.dk{color:#1b1f1a}
+  .board h3{font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.03em;margin-top:10px}
+  .board .phase{font-size:14px;color:var(--muted);min-height:20px}
+  .prog-h{display:flex;align-items:flex-end;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1.5px solid var(--line-2)}
+  .prog-h b{font:500 24px var(--mono);letter-spacing:-.02em}
+  .bar{height:6px;margin:8px 0 10px;background:var(--raised);border-radius:1px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--lc);transition:width .6s var(--ease)}
+  .steps{list-style:none;font-size:13px}
+  .steps li{display:flex;align-items:center;gap:10px;min-height:34px;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:0}
+  .steps .n{display:grid;place-items:center;flex:none;width:22px;height:18px;border-radius:2px;border:1.5px solid var(--line-2);font:500 10px var(--mono);color:var(--muted)}
+  .steps li.done .n{background:var(--lime);border-color:var(--lime);color:var(--forest)}
+  .steps li.run .n{background:var(--forest);border-color:var(--forest);color:#fff}
+  .steps li.fail .n,.steps li.missed .n{background:var(--err);border-color:var(--err);color:#fff}
+  .steps .w{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .steps .w time{font:400 12px var(--mono);color:var(--dim);margin-right:6px}
+  .steps .s{font-size:12px;color:var(--dim);white-space:nowrap}
+  .steps li.run .s{color:var(--forest);font-weight:600}
+  .steps li.fail .s,.steps li.missed .s{color:var(--err);font-weight:600}
+  .board .bdesc{font-size:12.5px;line-height:18px;color:var(--muted);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .board-btns{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+  .board-btns .btn{height:34px;border-radius:4px;border:1.5px solid var(--ink-line);font-weight:600;background:var(--surface)}
+  .board-btns .btn.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+  .board-f{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 16px 12px;border-top:1.5px solid var(--ink-line);background:#efeadb}
+  .board-f b{display:block;font-size:13px;font-weight:700;margin-top:2px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .board-f svg{flex:none;color:var(--text)}
+
+  /* 작업 순서 */
+  .dispatch{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr)) auto;align-items:center;gap:16px;margin:16px 0 4px;padding:12px 0;border-top:1.5px solid var(--ink-line);border-bottom:1.5px solid var(--line-2)}
+  .dispatch .dh b{display:block;font-size:15px;font-weight:800;margin-top:2px}
+  .dispatch button{display:flex;align-items:flex-start;gap:10px;min-width:0;text-align:left;border:0;background:none;cursor:pointer;padding:4px 0}
+  .dispatch button:hover .w b{text-decoration:underline;text-underline-offset:3px}
+  .dispatch .dot{margin-top:5px;width:10px;height:10px}
+  .dispatch .w{min-width:0}
+  .dispatch .w b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dispatch .w b em{font:500 11px var(--mono);font-style:normal;color:var(--dim);margin-right:6px}
+  .dispatch .w small{display:block;font-size:11.5px;color:var(--dim)}
+  .dispatch .tot{font:500 11px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+  .dispatch .tot b{display:block;font-size:20px;color:var(--text)}
+  .dispatch .none{grid-column:2 / -1;font-size:13px;color:var(--dim)}
+  .dot.done{background:var(--ok)} .dot.wait{background:transparent;border:1.5px solid var(--muted)}
+  .dot.fail,.dot.missed{background:var(--err)} .dot.due{background:var(--warn)}
+
+  /* 관제 판 · 상태 점 */
+  .dot.run{background:var(--l-work)} .dot.idle{background:var(--ok)}
+  .ops-d{margin:16px 0 4px;background:none;padding:0}
+  .ops-d>summary{font:500 11px var(--mono);letter-spacing:.1em;padding:4px 2px 10px;color:var(--muted)}
+  .ops-d>summary b{font-size:12px}
+  .box{background:var(--surface);border:1.5px solid var(--ink-line);border-radius:6px;padding:0 16px 10px;box-shadow:none}
+  .box h2{margin:0 -16px 6px;padding:0 16px;height:40px;align-items:center;border-bottom:1.5px solid var(--ink-line);font-size:14px;font-weight:700}
+  .pill{font:500 10px var(--mono);color:var(--forest);background:var(--lime);border:0;border-radius:3px;padding:1px 6px;text-transform:uppercase;letter-spacing:.06em}
+  .tt li.now>div{color:var(--forest);font-weight:500}
+  .tt li.now>div::after{background:var(--forest)}
+  .tt li.run .dly{color:var(--l-work)}
+
+  /* 분류 탭 = 노선 선택 */
+  .tabs{display:flex;width:max-content;max-width:100%;gap:2px;margin:20px 0 0;padding:4px;background:var(--forest);border:0;border-radius:6px;position:sticky;top:60px;z-index:8}
+  .tabs button{padding:7px 14px;border-radius:4px;color:rgba(255,255,255,.72);font-size:13.5px;font-weight:500;gap:8px}
   .tabs button:hover{color:#fff}
-  .tabs button small{color:#c9ccc6;background:rgba(255,255,255,.12);border-radius:6px;padding:0 6px;line-height:18px}
-  .tabs button[aria-selected="true"]{background:var(--accent);color:#fff;font-weight:600}
-  .tabs button[aria-selected="true"] small{color:#fff;background:rgba(255,255,255,.25)}
+  .tabs button .ln{width:14px;height:4px;border-radius:2px;background:var(--lc)}
+  .tabs button small{font:400 11px var(--mono);color:rgba(255,255,255,.6)}
+  .tabs button[aria-selected="true"]{background:var(--lime);color:var(--forest);font-weight:700}
+  .tabs button[aria-selected="true"] small{color:var(--forest)}
   .tabs button[aria-selected="true"]::after{display:none}
 
-  /* 머리글 · 버튼 · 입력 */
-  header{background:color-mix(in srgb,var(--bg) 92%,transparent)}
-  .brand{font-weight:600}
-  .guide-btn{height:36px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--ink-fg);font-weight:600}
-  .nav-right a.guide-btn:hover{color:var(--ink-fg);opacity:1;background:var(--ink-2)}
-  .guide-btn{background:#eef0ec;color:#1a1c1a}.nav-right a.guide-btn:hover{background:#fff;color:#1a1c1a}
-  h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.02em}
-  .summary b{font-family:var(--mono)}
-  .search input{height:40px;border-radius:10px;border-color:var(--line)}
-  .seg{height:40px;border-radius:10px;border-color:var(--line);background:var(--surface)}
-  .seg button{border-radius:7px}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg)}
-  .icon-btn{width:40px;height:40px;border-radius:10px;border-color:var(--line);background:var(--surface)}
-  .btn{border-radius:10px}
-  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ink-fg)}
-  aside{border-radius:22px 0 0 22px}
+  /* 도구 줄 */
+  .search input{height:38px;border-radius:4px;border:1.5px solid var(--line-2);background:var(--surface)}
+  .search input:focus{border-color:var(--forest)}
+  .seg{height:38px;border-radius:4px;border:1.5px solid var(--line-2);background:var(--surface)}
+  .seg button{border-radius:2px}
+  .seg button[aria-pressed="true"]{background:var(--forest);color:#fff}
+  .icon-btn{width:38px;height:38px;border-radius:4px;border:1.5px solid var(--line-2);background:var(--surface)}
 
-  @media (max-width:760px){
-    .grp,.ops-d{border-radius:18px;padding:12px 12px 14px;margin-left:-4px;margin-right:-4px}
-    .tabs{width:auto;margin:8px -4px 0;top:56px}
-    .tabs button{padding:8px 12px;font-size:15px}
-    .tile{border-radius:14px;border-color:var(--line);box-shadow:var(--shadow)}
-    .tile .ic{border-radius:12px}
-    .row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 4px 0 12px;margin-bottom:8px;height:64px}
-    .rows{gap:0}
-    aside{border-radius:22px 22px 0 0}
+  /* 노선별 정거장 목록 */
+  .grp{margin-top:20px;background:none;padding:0}
+  .grp:first-child{margin-top:12px}
+  .grp>h2{display:flex;align-items:center;gap:10px;padding:0 0 10px;border-bottom:1.5px solid var(--ink-line);font-size:15px;font-weight:800;color:var(--text);margin-bottom:10px}
+  .grp>h2::before{display:none}
+  .grp>h2 .lno{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:3px;background:var(--lc);color:#fff;font:500 11px var(--mono)}
+  .grp>h2 .lno.dk{color:#1b1f1a}
+  .grp>h2 small{font:400 12px var(--mono);color:var(--dim);margin-left:auto}
+  .grid{gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .card{height:auto;min-height:62px;background:var(--surface);border:1.5px solid var(--line-2);border-left:5px solid var(--c);border-radius:4px;padding:10px 10px 10px 12px;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+  .card:hover,.card.sel{background:var(--surface);border-color:var(--ink-line);border-left-color:var(--c)}
+  .card.sel{box-shadow:3px 3px 0 var(--ink-line)}
+  .card .name{font-size:14.5px;font-weight:700}
+  .card .acts{opacity:1}
+  .ic{width:34px;height:34px;border-radius:4px}
+  .card:hover .ic,.card.sel .ic{--ring:var(--surface)}
+  .act:hover{background:var(--raised)}
+  .btn{border-radius:4px}
+  .btn.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+  aside{border-radius:0;border-left:1.5px solid var(--ink-line)}
+  table th{font:500 11px var(--mono);letter-spacing:.06em}
+  .note{border-top:1.5px solid var(--line-2);padding-top:14px}
+
+  @media (max-width:1100px){
+    .metro{grid-template-columns:1fr}
+    .dispatch{grid-template-columns:1fr 1fr}
+    .dispatch .dh{grid-column:1 / -1}
+    .dispatch .tot{text-align:left}
   }
+  @media (max-width:760px){
+    .brand .crumb,.nav-right .demo{display:none}
+    .brand .en{display:inline}
+    .brand .ko{display:none}
+    .head{padding:16px 0 8px}
+    .head h1{display:flex;font-size:24px;line-height:30px}
+    h1 small{display:none}
+    .ctr{padding:0 12px;min-width:0}
+    .ctr b{font-size:22px;line-height:26px}
+    .tabs{width:auto;margin:16px -4px 0;top:52px}
+    .tabs button{padding:8px 10px;font-size:14px}
+    .grp{margin-left:0;margin-right:0}
+    .tile{border-radius:4px;border:1.5px solid var(--line-2);border-top:4px solid var(--c)}
+    .row{background:var(--surface);border:1.5px solid var(--line-2);border-left:5px solid var(--c);border-radius:4px;padding:0 4px 0 12px;margin-bottom:8px;height:64px}
+    aside{border-radius:12px 12px 0 0;border-left:0}
+    .dispatch{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){#metroMap .bot,#metroMap .pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -403,19 +524,16 @@
 <header>
   <div class="container nav">
     <a class="brand" href="#">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M5.5 6.5 9.6 10.2M18.5 6.5l-4.1 3.7M5.5 17.5l4.1-3.7M18.5 17.5l-4.1-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="4" cy="5" r="2" fill="currentColor"/><circle cx="20" cy="5" r="2" fill="currentColor"/>
-        <circle cx="4" cy="19" r="2" fill="currentColor"/><circle cx="20" cy="19" r="2" fill="currentColor"/>
-        <circle cx="12" cy="12" r="3.2" fill="var(--text)"/>
-      </svg>
+      <span class="jm" aria-hidden="true">J</span>
       <span class="en">Juno Agent Hub</span><span class="ko">준오의 AI 허브</span>
+      <span class="crumb">도시 현황 / 에이전트 노선도</span>
     </a>
     <div class="nav-right">
       <a class="guide-btn" href="https://claude.ai/artifact/N6adnrZQoKjCcQfNbPeU42" target="_blank" rel="noopener" title="NoJI 자동화 체계 전체 설명">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
         <span>NoJI 사용설명서</span>
       </a>
+      <span class="demo">OPS · 15분 갱신</span>
       <a class="gh" href="https://github.com/juno99zz-arkt" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -423,9 +541,20 @@
 
 <main class="container">
   <div class="head">
-    <h1>내 에이전트</h1>
+    <div class="ttl"><span class="eyebrow">Juno City Transit / Dispatch Board</span>
+      <h1>나의 AI 도시 현황 <small>정거장 위에서 보는 에이전트의 하루</small></h1></div>
     <div class="head-r"><div class="summary" id="summary"></div><span id="updated" class="upd">상태 불러오는 중</span></div>
   </div>
+
+  <section class="metro" aria-label="작업 노선도">
+    <div class="panel">
+      <div class="panel-h"><span>작업 노선도</span><span class="eyebrow">Network Map / 05 Lines</span></div>
+      <div class="map-scroll"><svg id="metroMap" viewBox="0 -44 1280 534" role="group" aria-label="분류별 에이전트 노선도. 정거장을 누르면 오른쪽 전광판에 표시"></svg></div>
+      <div class="legend" id="metroLegend"></div>
+    </div>
+    <div class="panel board" id="board" aria-live="polite"></div>
+  </section>
+  <div class="dispatch" id="dispatch"></div>
 
   <nav class="tabs" id="cats" role="tablist" aria-label="분류"></nav>
 
@@ -706,7 +835,7 @@ function render(){
   const all = AGENTS.map((a, k) => ({ a, k, i: info(a) }));
   const rows = all.filter(r => matches(r.a, r.i));
   const groups = (cat === "all" ? catList() : [cat]).map(c => ({ c, rows: rows.filter(r => r.a.cat === c) })).filter(g => g.rows.length);
-  const head = g => cat === "all" ? `<h2>${esc(g.c)} <small>${g.rows.length}</small></h2>` : "";
+  const head = g => cat === "all" ? `<h2 style="--lc:${lineOf(g.c).c}"><span class="lno${lineOf(g.c).dark ? " dk" : ""}">${lineOf(g.c).no}</span>${esc(g.c)}선 <small>${g.rows.length} STN</small></h2>` : "";
   const html = !mq.matches && view === "list"
     ? `<div class="table-wrap"><table>
         <thead><tr><th>이름</th><th>상태</th><th>마지막 실행</th><th>다음 실행</th><th>동작</th></tr></thead>
@@ -725,12 +854,17 @@ function render(){
 
   // 분류 탭: 개수와, 그 분류에 오류·주의가 있으면 점 하나
   const flag = list => list.some(r => r.i.s === "err") ? "err" : list.some(r => r.i.s === "warn") ? "warn" : "";
-  const tab = (id, label, list) => `<button role="tab" data-cat="${esc(id)}" aria-selected="${cat === id}">${esc(label)} <small>${list.length}</small>${flag(list) ? `<i class="dot ${flag(list)}" title="확인 필요"></i>` : ""}</button>`;
+  const tab = (id, label, list) => `<button role="tab" data-cat="${esc(id)}" aria-selected="${cat === id}">${id === "all" ? "" : `<i class="ln" style="--lc:${lineOf(id).c}"></i>`}${esc(label)} <small>${list.length}</small>${flag(list) ? `<i class="dot ${flag(list)}" title="확인 필요"></i>` : ""}</button>`;
   $("#cats").innerHTML = tab("all", "전체", all) + catList().map(c => tab(c, c, all.filter(r => r.a.cat === c))).join("");
 
   const c = s => all.filter(r => r.i.s === s).length;
-  $("#summary").innerHTML = `<span>실행중 <b>${c("run")}</b></span>`
-    + (c("paused") ? `<span>일시정지 <b>${c("paused")}</b></span>` : "") + (c("warn") ? `<span>주의 <b>${c("warn")}</b></span>` : "") + `<span>오류 <b${c("err") ? ' style="color:var(--err)"' : ""}>${c("err")}</b></span>`;
+  const jb = todayJobs(), nDone = jb.filter(j => j.state === "done").length;
+  $("#summary").innerHTML = `<div class="ctr"><b>${String(AGENTS.length).padStart(2, "0")}</b><span>등록 에이전트</span></div>`
+    + `<div class="ctr"><b>${String(c("run")).padStart(2, "0")}</b><span>지금 실행 중</span></div>`
+    + `<div class="ctr"><b>${jb.length ? `${nDone}/${jb.length}` : "—"}</b><span>오늘 운행 완료</span></div>`
+    + `<div class="ctr${c("err") ? " bad" : ""}"><b>${String(c("err")).padStart(2, "0")}</b><span>확인 필요</span></div>`
+    + (c("warn") || c("paused") ? `<div class="ctr"><b>${String(c("warn") + c("paused")).padStart(2, "0")}</b><span>주의·중지</span></div>` : "");
+  renderMetro(all);
   if (selected !== null) renderPanel();
 }
 
@@ -953,6 +1087,191 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && !typing){ e.preventDefault(); $("#q").focus(); return; }
 });
 
+/* ══ 도시 노선도 (2026-11-29) ══
+   분류 = 노선, Agent = 정거장. 상태는 위 info()·status.json 그대로 쓰고, 화면만 노선도로 그린다.
+   오늘 일정(운행표)의 작업 id → Agent 이름은 JOB_AGENT 에서 잇는다. 새 디스패처 작업은 여기에 한 줄 추가. */
+const LINES = {
+  "생활":    { no:"01", c:"#e2553b", code:"L" },
+  "업무":    { no:"02", c:"#3d6fd8", code:"W" },
+  "투자":    { no:"03", c:"#e0a92e", code:"I", dark:true },
+  "자기계발": { no:"04", c:"#2a9d8f", code:"G" },
+  "시스템":  { no:"05", c:"#7a9a3a", code:"S" },
+};
+const lineOf = c => LINES[c] || { no:"06", c:"#8a8f84", code:"X" };
+const JOB_AGENT = {
+  "invest-watch":"AI 투자 브리핑", "invest-prepare":"AI 투자 브리핑", "invest-analysis":"AI 투자 브리핑", "invest-report":"AI 투자 브리핑",
+  "inbox-memo":"나의 메모장", "memo-weekly":"나의 메모장", "pickle":"나의 메모장", "noji":"나의 캘린더",
+  "vault-tidy":"옵시디언 정기 정리", "tidy-fallback":"옵시디언 정기 정리", "todo-digest":"할 일 수집",
+  "hr-brief":"피플팀 데일리 브리프", "hr-ai-weekly":"HR AI 뉴스브리핑", "weekly-audit":"NoJI 주간 점검",
+};
+const agentOfJob = j => AGENTS.findIndex(a => a.name === (j.agent || JOB_AGENT[j.id]));
+const todayJobs = () => (CENTRAL && Date.now() - CENTRAL.t < CENTRAL_MAX_AGE ? CENTRAL.today?.jobs : null) || [];
+const jobsOf = k => todayJobs().filter(j => agentOfJob(j) === k);
+const JOB_TXT = { done:"완료", run:"실행 중", wait:"예정", due:"곧 실행", fail:"실패", missed:"미실행", unknown:"확인 불가" };
+const SHORT = { run:"실행 중", idle:"대기 중", paused:"운행 중지", err:"확인 필요", unknown:"확인 중", manual:"수동 확인", warn:"기록 지연" };
+
+/* 노선 모양 (viewBox 1280×520). 바깥 가로 구간(segs)에 정거장을 고르게 놓고, 가운데 JUNO HUB 를 모두 지난다 */
+const ROUTES = {
+  "생활":    { pts:[[40,80],[340,80],[488,228],[632,228],[780,80],[1240,80]],     segs:[[70,300,80],[820,1215,80]] },
+  "업무":    { pts:[[40,160],[400,160],[484,244],[636,244],[720,160],[1240,160]], segs:[[70,360,160],[760,1215,160]] },
+  "투자":    { pts:[[200,260],[1000,260]],                                          segs:[[250,420,260],[700,960,260]] },
+  "자기계발": { pts:[[40,360],[400,360],[484,276],[636,276],[720,360],[1240,360]], segs:[[70,360,360],[760,1215,360]] },
+  "시스템":  { pts:[[40,440],[340,440],[488,292],[632,292],[780,440],[1240,440]], segs:[[70,300,440],[820,1215,440]] },
+};
+let focus = null, focusAuto = true;
+
+function autoFocus(all){
+  const live = all.find(r => r.i.s === "run");
+  if (live) return live.k;
+  const now = Date.now(), date = CENTRAL?.today?.date;
+  const nx = todayJobs().find(j => j.state === "run") || todayJobs().find(j => date && Date.parse(`${date}T${j.at}:00+09:00`) > now && j.state !== "done");
+  if (nx && agentOfJob(nx) >= 0) return agentOfJob(nx);
+  const bad = all.find(r => r.i.s === "err");
+  return bad ? bad.k : (all[0]?.k ?? null);
+}
+
+function robot(x, y, c, k){
+  return `<g transform="translate(${x - 17},${y - 62})" aria-hidden="true"><g class="bot" style="animation-delay:${(k % 5) * -.5}s">
+    <line x1="17" y1="1" x2="17" y2="9" stroke="#1b1f1a" stroke-width="2"/><circle cx="17" cy="2.5" r="3" fill="${c}" stroke="#1b1f1a" stroke-width="1.5"/>
+    <rect x="3" y="9" width="28" height="21" rx="5" fill="${c}" stroke="#1b1f1a" stroke-width="2"/>
+    <rect x="7.5" y="14" width="19" height="10" rx="3" fill="#1b1f1a"/>
+    <circle cx="13" cy="19" r="2.2" fill="#c8e64c"/><circle cx="21" cy="19" r="2.2" fill="#c8e64c"/>
+    <rect x="8" y="32" width="18" height="13" rx="3" fill="${c}" stroke="#1b1f1a" stroke-width="2"/>
+    <rect x="24" y="31" width="11" height="14" rx="1.5" fill="#fbf9f3" stroke="#1b1f1a" stroke-width="1.6"/>
+    <path d="M26.5 35.5h6M26.5 38.5h6M26.5 41.5h4" stroke="#1b1f1a" stroke-width="1.2"/></g></g>`;
+}
+function bubble(x, y, text, c){
+  const w = Math.round([...text].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 7.5 : 13.5), 0) + 26);
+  let bx = x + 20; if (bx + w > 1270) bx = x - 20 - w;
+  const by = y - 84;
+  return `<g aria-hidden="true"><rect x="${bx}" y="${by}" width="${w}" height="28" rx="3" fill="#fbf9f3" stroke="#1b1f1a" stroke-width="1.8"/>
+    <rect x="${bx + 6}" y="${by + 7}" width="4" height="14" fill="${c}"/><text class="bub" x="${bx + 16}" y="${by + 19}">${esc(text)}</text></g>`;
+}
+
+function renderMetro(all){
+  const svg = $("#metroMap"); if (!svg) return;
+  if (focusAuto || focus === null || !AGENTS[focus]) focus = autoFocus(all);
+  const byCat = {};
+  for (const r of all) (byCat[r.a.cat] ||= []).push(r);
+  let lines = "", stations = "", top = "";
+  const ends = [];
+  for (const cat of catList()){
+    const R = ROUTES[cat], L = lineOf(cat), list = byCat[cat] || [];
+    if (!R) continue;
+    const d = R.pts.map((p, n) => (n ? "L" : "M") + p.join(" ")).join(" ");
+    lines += `<path d="${d}" fill="none" stroke="${L.c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+    ends.push(R.pts[0], R.pts[R.pts.length - 1]);
+    const lenL = R.segs[0][1] - R.segs[0][0], lenR = R.segs[1][1] - R.segs[1][0];
+    const nL = list.length <= 1 ? list.length : Math.max(1, Math.round(list.length * lenL / (lenL + lenR))), groups = [list.slice(0, nL), list.slice(nL)];
+    const isBot = r => r && (r.k === focus || r.i.s === "run" || r.i.s === "err");
+    groups.forEach((g, si) => {
+      const [x0, x1, y] = R.segs[si];
+      g.forEach((r, n) => {
+        const x = Math.round(x0 + (x1 - x0) * (n + .5) / g.length);
+        const sel = r.k === focus, bot = isBot(r);
+        const fill = r.i.s === "err" ? "#d8432f" : r.i.s === "run" ? "#c8e64c" : r.i.s === "warn" ? "#f0b44a" : "#fbf9f3";
+        let above = (n + si) % 2 === 0 && cat !== "시스템" || (cat === "시스템" && (n + si) % 2 === 1);
+        if (!above && (isBot(g[n - 1]) || isBot(g[n + 1]))) above = true;   // 이웃 정거장의 이름표(아래)와 겹치지 않게
+        const label = bot
+          ? (() => { const w = Math.round([...r.a.name].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 7 : 13), 0) + 20);
+              return `<rect x="${x - w / 2}" y="${y + 13}" width="${w}" height="22" rx="2" fill="#1e3a2b"/><text class="tagt" x="${x}" y="${y + 28.5}" text-anchor="middle">${esc(r.a.name)}</text>`; })()
+          : `<text class="slbl" x="${x}" y="${above ? y - 15 : y + 27}" text-anchor="middle">${esc(r.a.name)}</text>`;
+        stations += `<g class="stn${sel ? " sel" : ""}" data-st="${r.k}" tabindex="0" role="button" aria-label="${esc(r.a.name)}, ${STATUS[r.i.s]}">
+          <circle class="ring" cx="${x}" cy="${y}" r="14" fill="none" stroke="#1e3a2b" stroke-width="2" stroke-dasharray="3 3"/>
+          ${r.i.s === "err" || r.i.live ? `<circle class="pulse" cx="${x}" cy="${y}" r="8" fill="${r.i.s === "err" ? "#d8432f" : "#3d6fd8"}"/>` : ""}
+          <circle cx="${x}" cy="${y}" r="8" fill="${fill}" stroke="#1b1f1a" stroke-width="2.5"/>
+          <circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${label}</g>`;
+        if (bot) top += robot(x, y, L.c, r.k) + (sel || r.i.s !== "idle" ? bubble(x, y, SHORT[r.i.s] || STATUS[r.i.s], r.i.s === "err" ? "#d8432f" : L.c) : "");
+      });
+    });
+  }
+  const term = ends.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fbf9f3" stroke="#1b1f1a" stroke-width="2"/>`).join("");
+  const hub = `<g aria-hidden="true"><rect x="470" y="206" width="180" height="108" rx="4" fill="#1e3a2b" stroke="#1b1f1a" stroke-width="2"/>
+    <rect x="470" y="206" width="180" height="108" rx="4" fill="url(#hubGrid)"/>
+    <text x="560" y="248" text-anchor="middle" style="font:500 10.5px var(--mono);letter-spacing:.16em;fill:#c8e64c">CENTRAL STN.</text>
+    <text x="560" y="276" text-anchor="middle" style="font:700 22px var(--mono);letter-spacing:.06em;fill:#fff">JUNO HUB</text>
+    <text x="560" y="298" text-anchor="middle" style="font:400 11px var(--sans);fill:rgba(255,255,255,.6)">에이전트 ${AGENTS.length}개 · 노선 ${Object.keys(byCat).length}개</text></g>`;
+  svg.innerHTML = `<defs><pattern id="hubGrid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs>
+    <text class="mono" x="24" y="-20">JCT / NETWORK 01</text><text class="mono" x="1256" y="-20" text-anchor="end">N ↑</text>
+    ${lines}${term}${hub}${stations}${top}`;
+  $("#metroLegend").innerHTML = catList().map(c => `<span style="--lc:${lineOf(c).c}"><i></i><b>${lineOf(c).no}</b>${esc(c)} ${(byCat[c] || []).length}</span>`).join("")
+    + `<span class="r">● 정거장 = 에이전트 · 로봇 = 지금 볼 곳</span>`;
+  renderBoard(all); renderDispatch();
+  // 좁은 화면: 노선도가 가로로 스크롤되므로 지금 볼 정거장이 가운데 오게 맞춘다
+  const box = svg.parentElement, f = svg.querySelector(".stn.sel circle");
+  if (box.scrollWidth > box.clientWidth && f && focus !== lastScrolled){
+    lastScrolled = focus;
+    const x = +f.getAttribute("cx") / 1280 * svg.clientWidth;
+    box.scrollLeft = Math.max(0, x - box.clientWidth / 2);
+  }
+}
+let lastScrolled = null;
+
+function renderBoard(all){
+  const r = all.find(x => x.k === focus); if (!r) { $("#board").innerHTML = ""; return; }
+  const { a, k, i } = r, L = lineOf(a.cat), jobs = jobsOf(k);
+  const no = AGENTS.filter(x => x.cat === a.cat).indexOf(a) + 1;
+  let phase, pct, steps;
+  if (jobs.length){
+    const done = jobs.filter(j => j.state === "done").length, run = jobs.find(j => j.state === "run");
+    const bad = jobs.find(j => j.state === "fail" || j.state === "missed"), nx = jobs.find(j => j.state !== "done");
+    pct = Math.round(done / jobs.length * 100);
+    phase = run ? `${run.name} 실행 중` : bad ? `${bad.name} ${JOB_TXT[bad.state]} — 확인 필요` : nx ? `다음 정차 ${nx.at} · ${nx.name}` : "오늘 운행 완료";
+    steps = jobs.slice(0, 4).map((j, n) => `<li class="${j.state}"><span class="n">${String(n + 1).padStart(2, "0")}</span><span class="w"><time>${esc(j.at)}</time>${esc(j.name)}</span><span class="s">${JOB_TXT[j.state] || j.state}</span></li>`).join("");
+  } else {
+    pct = null;
+    const v = CENTRAL?.vault?.[a.name]?.message, act = CENTRAL?.actions?.find(x => x.agent === a.name)?.title;
+    phase = act || v || { run:"작업을 실행하는 중", idle:"정거장에서 대기 중", paused:"운행 중지 — GitHub에서 스케줄 꺼짐", err:"확인이 필요한 상태", unknown:"상태를 확인하는 중", manual:"GitHub 밖 루틴 · 수동 확인", warn:"기록이 늦어지는 중" }[i.s];
+    const st = s => s === "err" ? "fail" : s === "run" ? "run" : s === "idle" ? "done" : "";
+    steps = [
+      `<li class="${i.last ? "done" : ""}"><span class="n">01</span><span class="w">최근 실행</span><span class="s">${lastText(a, i)}</span></li>`,
+      `<li class="${st(i.s)}"><span class="n">02</span><span class="w">상태 판정</span><span class="s">${STATUS[i.s]}</span></li>`,
+      `<li><span class="n">03</span><span class="w">다음 실행</span><span class="s" title="${esc(nextText(a, i))}">${esc(nextText(a, i)).slice(0, 18)}</span></li>`].join("");
+  }
+  const dest = a.vault?.[0]?.path?.split("/").slice(-2).join(" / ") || (a.url ? a.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 34) : a.copy ? `Claude Code ${a.copy}` : "—");
+  const open = a.type === "skill" ? `<button class="btn primary" data-open="${k}">명령어 복사</button>`
+    : a.url || a.link ? `<a class="btn primary" href="${esc(a.url || a.link)}" target="_blank" rel="noopener">${a.url ? "열기" : "기록 보기"} ${ICON.open}</a>` : "";
+  const bars = Array.from({ length: 28 }, (_, n) => { const w = [1, 2, 1, 3, 1, 2][(n * 7 + k) % 6]; return `<rect x="${n * 3.4}" y="0" width="${w}" height="24" fill="currentColor"/>`; }).join("");
+  $("#board").innerHTML = `<div class="panel-h dark"><span>작업 전광판</span><span class="eyebrow">Station Detail</span></div>
+    <div class="board-b" style="--lc:${L.c}">
+      <div class="ltag"><span class="lb${L.dark ? " dk" : ""}">${L.no} ${esc(a.cat)}선</span><span class="eyebrow">Agent / ${L.code}-${String(no).padStart(2, "0")}</span></div>
+      <h3>${esc(a.name)}</h3><p class="phase">${esc(phase)}</p>
+      <div class="prog-h"><span class="eyebrow">Today Progress</span><b>${pct === null ? "—" : pct + "%"}</b></div>
+      <div class="bar"><i style="width:${pct ?? 0}%"></i></div>
+      ${pct === null ? `<p class="eyebrow" style="letter-spacing:.04em;text-transform:none;margin:-4px 0 6px">오늘 디스패처 예정 작업 없음</p>` : ""}
+      <ol class="steps">${steps}</ol>
+      <p class="bdesc">${esc(a.desc)}</p>
+      <div class="board-btns">${open}<button class="btn" data-info="${k}">상세 보기</button></div>
+    </div>
+    <div class="board-f"><div><span class="eyebrow">Destination</span><b title="${esc(dest)}">${esc(dest)}</b></div><svg width="96" height="24" viewBox="0 0 96 24" aria-hidden="true">${bars}</svg></div>`;
+}
+
+function renderDispatch(){
+  const jobs = todayJobs(), now = Date.now(), date = CENTRAL?.today?.date;
+  const el = $("#dispatch"); if (!el) return;
+  const head = `<div class="dh"><span class="eyebrow">Dispatch Log</span><b>오늘 작업 순서</b></div>`;
+  if (!jobs.length){ el.innerHTML = head + `<div class="none">${CENTRAL ? "오늘 디스패처 예정 작업이 없거나 수집 대기 중입니다" : "운행 기록 불러오는 중"}</div>`; return; }
+  let c = jobs.findIndex(j => j.state === "run");
+  if (c < 0) c = jobs.findIndex(j => j.state !== "done" && Date.parse(`${date}T${j.at}:00+09:00`) > now - 5 * 60000);
+  if (c < 0) c = jobs.length - 1;
+  const s = Math.max(0, Math.min(c - 1, jobs.length - 3)), pick = jobs.slice(s, s + 3);
+  const done = jobs.filter(j => j.state === "done").length;
+  el.innerHTML = head + pick.map((j, n) => {
+    const k = agentOfJob(j), dot = j.state === "run" ? "run live" : j.state;
+    return `<button ${k >= 0 ? `data-st="${k}"` : "disabled"} title="${esc(j.name)}"><i class="dot ${dot}"></i><span class="w"><b><em>${String(s + n + 1).padStart(2, "0")}</em>${esc(j.name)}</b><small>${esc(j.at)} · ${JOB_TXT[j.state] || j.state}${j.runAt ? ` (실제 ${hm(new Date(j.runAt))})` : ""}</small></span></button>`;
+  }).join("") + (pick.length < 3 ? "<span></span>".repeat(3 - pick.length) : "")
+    + `<div class="tot">완료<b>${done}/${jobs.length}</b></div>`;
+}
+
+function focusStation(k){ focus = k; focusAuto = false; render(); document.querySelector(`#metroMap [data-st="${k}"]`)?.focus({ preventScroll:true }); }
+document.addEventListener("click", e => {
+  const st = e.target.closest("[data-st]"); if (st) return focusStation(+st.dataset.st);
+  const inf = e.target.closest("#board [data-info]"); if (inf) return openPanel(+inf.dataset.info);
+  const op = e.target.closest("#board [data-open]"); if (op) return openAgent(AGENTS[+op.dataset.open]);
+});
+$("#metroMap").addEventListener("keydown", e => {
+  const st = e.target.closest("[data-st]"); if (st && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); focusStation(+st.dataset.st); }
+});
 if (mq.matches) $("#opsBox").open = false;   // 휴대폰에서는 한 줄로 접어 두고, 누르면 펼친다
 loadRegistry().then(() => { setView(view); refresh(false); })
   .catch(e => { $("#updated").textContent = "등록부(registry.json)를 불러오지 못했습니다"; console.error(e); });
