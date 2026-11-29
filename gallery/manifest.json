@@ -1,10 +1,24 @@
 {
  "_note": "NoJI 디지털 에셋 갤러리 데이터. Apps Script(드라이브 감시)가 inbox/에 올리면 gallery-ingest 워크플로가 미리보기를 만들고 items에 추가합니다. handled=이미 처리한 구글 드라이브 파일 id.",
  "folder": "1hVqBwyVEVxuURSP7FqpTaYdo6iajXmFA",
- "next_id": 2001,
- "items": [],
+ "next_id": 2002,
+ "items": [
+  {
+   "i": 2001,
+   "h": 9,
+   "k": "image",
+   "d": "1-3Gx22TurzSUt3da-TSovSJ_00o5q2qS",
+   "added": "2026-11-29T07:00:39.621Z",
+   "ar": "16:9",
+   "poster": "posters/2001.webp",
+   "n": "ChatGPT 이미지 2026년 11월 29일 오후 03 49 38",
+   "m": "드라이브 업로드",
+   "u": "https://juno99zz-arkt.github.io/agent-hub/gallery/files/2001.png"
+  }
+ ],
  "handled": [
   "1-2XQuUOwv9mlWe9vGRjoqZaDvGUnvVzN",
+  "1-3Gx22TurzSUt3da-TSovSJ_00o5q2qS",
   "124_r35RMOlAgpVUoSMQ7vFN4TwVnVGQ3",
   "12klfPirFH5BzkFzvuxhzG1xb9WolECrz",
   "136R5IbS53UpZMXhWwtEqaoe0-A2opqXI",
