@@ -295,20 +295,6 @@
    ]
   },
   {
-   "name": "삼성 노사 뉴스",
-   "kind": "News Briefing",
-   "cat": "업무",
-   "type": "web",
-   "desc": "삼성과 노조 관련 보도를 모아 매일 갱신하는 뉴스 비교 페이지.",
-   "tags": [
-    "평일 07:00 갱신",
-    "GitHub 예약"
-   ],
-   "url": "https://juno99zz-arkt.github.io/samsung-media-war/",
-   "repo": "samsung-media-war",
-   "workflow": "update.yml"
-  },
-  {
    "name": "회의록 서비스",
    "kind": "Meeting Notes",
    "cat": "업무",
