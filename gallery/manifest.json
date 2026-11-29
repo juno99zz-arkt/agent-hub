@@ -1,7 +1,7 @@
 {
  "_note": "NoJI 디지털 에셋 갤러리 데이터. Apps Script(드라이브 감시)가 inbox/에 올리면 gallery-ingest 워크플로가 미리보기를 만들고 items에 추가합니다. handled=이미 처리한 구글 드라이브 파일 id.",
  "folder": "1hVqBwyVEVxuURSP7FqpTaYdo6iajXmFA",
- "next_id": 2004,
+ "next_id": 2005,
  "items": [
   {
    "i": 2001,
@@ -40,6 +40,18 @@
    "n": "KakaoTalk 20261129 162636913",
    "m": "드라이브 업로드",
    "u": "https://juno99zz-arkt.github.io/agent-hub/gallery/files/2003.mp4"
+  },
+  {
+   "i": 2004,
+   "h": 10,
+   "k": "html",
+   "d": "1VgGyD2HF7nzhjbqXw5TtByfzMhULNMAA",
+   "added": "2026-11-29T12:43:01.913Z",
+   "ar": "16:9",
+   "poster": "posters/2004.webp",
+   "n": "발표자료",
+   "m": "HTML 모션그래픽",
+   "u": "html/2004.html"
   }
  ],
  "handled": [
@@ -88,6 +100,7 @@
   "1Uzx0HYqt4EQrV-WTFii7A2MMEZOZw4s7",
   "1VA0WIQ5KFNDhkp_Mto_ijqwObP80tC7S",
   "1VBg2YP80lGE4MOL59SBgAYxt3Vz4hzNH",
+  "1VgGyD2HF7nzhjbqXw5TtByfzMhULNMAA",
   "1VohH0okxxNb_Utv5dn_dPV1DFqSRD7dg",
   "1Xm8NytpYZ-lURPXQrQQdenvaf2UOOhzR",
   "1YV1OeqLaE9_3wkEdJ31ZymJjvRpwrpYu",
