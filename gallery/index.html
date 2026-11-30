@@ -61,7 +61,7 @@ box-shadow:0 40px 60px -40px #1c283873,0 2px 8px #1c28381f;border-radius:6px;ove
 .tile{all:unset;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6cqw;cursor:pointer;min-height:0}
 .fr{position:relative;background:#dde4ec;border-radius:2px;overflow:hidden;min-height:0;box-shadow:var(--canvas);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .fr:after,.frame:after,.wall>div:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#ffffff29,#fff0 35%,#0000 70%,#0000001f);box-shadow:inset 1px 1px #ffffff59,inset -1px -1px #0000002e}
-.fr>img{display:block;width:100%;height:100%;object-fit:cover}
+.fr>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .tile:hover .fr,.tile:focus-visible .fr{transform:translateY(-.4cqw);box-shadow:var(--canvas-up)}
 .lb{font-size:1cqw;line-height:1.3;border-left:2px solid var(--line);padding-left:.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile:hover .lb{border-color:var(--acc)}
@@ -257,6 +257,7 @@ box-shadow:0 40px 60px -40px #1c283873,0 2px 8px #1c28381f;border-radius:6px;ove
         <div class="acts"><button class="copy" data-go="0">처음으로</button><a class="copy" href="https://drive.google.com/drive/folders/${CAT.driveFolder}" target="_blank" rel="noopener">드라이브 폴더 열기</a></div></div>`;
     }
     stage.innerHTML = html;
+    stage.scrollTop = 0; stage.scrollLeft = 0;
     if (detail) renderDetail();
     mountHtml(stage);
     syncChrome();
