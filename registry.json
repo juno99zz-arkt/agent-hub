@@ -13,7 +13,7 @@
     "5분 트리거",
     "3회 연속 실패 시 메일"
    ],
-   "sched": "5분마다 · 작업 14개 + 허브 15분 + 갤러리 드라이브 감시"
+   "sched": "5분마다 · 작업 14개 + 허브 15분"
   },
   {
    "name": "NoJI 주간 점검",
@@ -261,16 +261,15 @@
    "kind": "Asset Gallery",
    "cat": "자기계발",
    "type": "web",
-   "desc": "힉스필드로 만든 영상·이미지·HTML 모션그래픽을 16:9 슬라이드 전시관으로 모아 둔 갤러리입니다. 구글 드라이브 '나의 디지털 에셋'에 파일을 넣으면 몇 분 뒤 자동으로 전시됩니다.",
+   "desc": "구글 드라이브 '나의 디지털 에셋'에 모은 영상·이미지·HTML 모션그래픽을 16:9 슬라이드 전시관으로 보여주는 갤러리입니다. 작품은 드라이브에서 바로 불러오므로, 드라이브에 넣으면 5분 안에 전시되고 지우면 빠집니다.",
    "tags": [
-    "Apps Script 드라이브 감시",
-    "GitHub Actions 미리보기 생성",
-    "삭제는 관리자만"
+    "구글 드라이브 원본",
+    "Apps Script 목록 API",
+    "GitHub Pages"
    ],
-   "url": "https://noji-asset-gallery.higgsfield.app",
+   "url": "https://juno99zz-arkt.github.io/agent-hub/gallery/",
    "repo": "agent-hub",
-   "workflow": "gallery-ingest.yml",
-   "sched": "드라이브 감시 5분 (Apps Script) → 새 파일 있을 때만 수집 작업"
+   "sched": "드라이브에서 바로 불러옴 (목록 캐시 5분)"
   },
   {
    "name": "전화영어 복습 코치",
