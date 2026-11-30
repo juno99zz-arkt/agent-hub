@@ -261,13 +261,13 @@
    "kind": "Asset Gallery",
    "cat": "자기계발",
    "type": "web",
-   "desc": "구글 드라이브 '나의 디지털 에셋'에 모은 영상·이미지·HTML 모션그래픽을 16:9 슬라이드 전시관으로 보여주는 갤러리입니다. 작품은 드라이브에서 바로 불러오므로, 드라이브에 넣으면 5분 안에 전시되고 지우면 빠집니다.",
+   "desc": "구글 드라이브 '나의 디지털 에셋'의 영상·이미지·HTML 모션그래픽을 16:9 슬라이드 전시관으로 보여주는 개인 갤러리입니다. 내 구글 계정(juno99zz@gmail.com)으로 로그인해야 열리고, 드라이브 파일은 비공개 그대로입니다.",
    "tags": [
+    "구글 계정 로그인 전용",
     "구글 드라이브 원본",
-    "Apps Script 목록 API",
-    "GitHub Pages"
+    "Apps Script 웹 앱"
    ],
-   "url": "https://juno99zz-arkt.github.io/agent-hub/gallery/",
+   "url": "https://script.google.com/macros/s/AKfycbw0swCfYx58CQ4QUTOI7S4fjX0Y86BBWnK1RFBFafDlrbMuoZDOK3hJ2rlUpidZO-Hc/exec",
    "repo": "agent-hub",
    "sched": "드라이브에서 바로 불러옴 (목록 캐시 5분)"
   },
