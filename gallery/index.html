@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoJI 디지털 에셋 갤러리</title>
+<meta name="description" content="구글 드라이브 '나의 디지털 에셋'에 모은 영상과 이미지를 전시실별로 보는 갤러리">
+<link rel="icon" href="../icon.svg">
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#edf1f6;--paper:#f8fafc;--ink:#1a1f25;--mute:#5c6772;--line:#cfd7e0;--acc:#d8344a;
+--canvas:0 1px 1px rgba(20,30,45,.22),0 3px 4px -1px rgba(20,30,45,.18),0 10px 16px -8px rgba(20,30,45,.35),0 22px 30px -18px rgba(20,30,45,.3);
+--canvas-up:0 1px 1px rgba(20,30,45,.2),0 6px 8px -2px rgba(20,30,45,.2),0 18px 26px -10px rgba(20,30,45,.38),0 34px 44px -24px rgba(20,30,45,.32)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color:var(--ink);
+background:linear-gradient(180deg,#ffffff80,#fff0 380px),url(wall.webp) repeat,var(--bg);background-size:auto,400px 400px,auto;
+font:15px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.rooms{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.rooms button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:var(--mute);font-size:13.5px;cursor:pointer}
+.rooms button[aria-pressed=true]{background:var(--ink);color:#fff}
+.count{font-size:13px;color:var(--mute);white-space:nowrap}
+.btn{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:#fff9;color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.mid{position:relative;display:grid;place-items:center;padding:4px max(4vw,56px)}
+.stage{position:relative;width:min(100%,calc((100dvh - 190px) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;background:var(--paper);
+box-shadow:0 40px 60px -40px #1c283873,0 2px 8px #1c28381f;border-radius:6px;overflow:hidden;touch-action:pan-y}
+.slide{position:absolute;inset:0;padding:4.2cqw 4.6cqw;display:grid;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+.slide.back{animation-name:back}
+@keyframes in{0%{transform:translate(3%);opacity:0}to{transform:none;opacity:1}}
+@keyframes back{0%{transform:translate(-3%);opacity:0}to{transform:none;opacity:1}}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#ffffffd9;color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.arrow:disabled{opacity:.3;cursor:default}
+.arrow.l{left:max(.6vw,4px)}.arrow.r{right:max(.6vw,4px)}
+.arrow:not(:disabled):hover{background:var(--ink);color:#fff}
+/* 표지 */
+.s-cover{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3.5cqw;align-items:center}
+.s-cover h1{margin:0;font-size:5.4cqw;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.s-cover p{margin:1.6cqw 0 0;color:var(--mute);font-size:1.5cqw;max-width:34ch}
+.s-cover .hint{margin-top:2.6cqw;font-size:1.15cqw;color:var(--mute)}
+.s-cover .hint b{color:var(--acc)}
+.s-cover .src{margin-top:1.4cqw;display:inline-flex;align-items:center;gap:.6cqw;font-size:1.05cqw;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.35cqw 1cqw;background:#fff}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:.7cqw;height:38cqw}
+.wall>div{position:relative;overflow:hidden;background:#dde4ec;border-radius:2px;box-shadow:var(--canvas)}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall .t1{grid-area:1/1/4/5}.wall .t2{grid-area:1/5/5/7}.wall .t3{grid-area:4/1/6/3}.wall .t4{grid-area:4/3/6/5}.wall .t5{grid-area:5/5/7/7}.wall .t6{grid-area:6/1/7/5}
+/* 전시실 */
+.s-grid{grid-template-rows:auto minmax(0,1fr);gap:2cqw}
+.hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6cqw 1.6cqw}
+.hd .no{font-size:1.2cqw;color:var(--acc)}
+.hd h2{margin:0;font-size:3cqw;letter-spacing:-.02em;line-height:1.1}
+.hd p{margin:0;color:var(--mute);font-size:1.2cqw}
+.hd .stat{margin-left:auto;font-size:1.1cqw;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.4cqw 1.2cqw;min-height:0}
+.tile{all:unset;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6cqw;cursor:pointer;min-height:0}
+.fr{position:relative;background:#dde4ec;border-radius:2px;overflow:hidden;min-height:0;box-shadow:var(--canvas);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.fr:after,.frame:after,.wall>div:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#ffffff29,#fff0 35%,#0000 70%,#0000001f);box-shadow:inset 1px 1px #ffffff59,inset -1px -1px #0000002e}
+.fr>img{display:block;width:100%;height:100%;object-fit:cover}
+.tile:hover .fr,.tile:focus-visible .fr{transform:translateY(-.4cqw);box-shadow:var(--canvas-up)}
+.lb{font-size:1cqw;line-height:1.3;border-left:2px solid var(--line);padding-left:.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile:hover .lb{border-color:var(--acc)}
+.tg{position:absolute;z-index:1;left:.8cqw;top:.8cqw;background:#0000008c;color:#fff;font-size:.8cqw;padding:.1cqw .6cqw;border-radius:.3cqw}
+.play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:3.2cqw;height:3.2cqw;border-radius:50%;background:#00000080;display:grid;place-items:center;opacity:.85;transition:opacity .2s}
+.play:before{content:"";border-left:1.1cqw solid #fff;border-top:.7cqw solid transparent;border-bottom:.7cqw solid transparent;margin-left:.3cqw}
+.tile:hover .play{opacity:1}
+.tile.pend{cursor:default}
+.tile.pend .fr{background:transparent;box-shadow:none;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:.95cqw}
+.tile.pend .lb{color:var(--mute)}
+.noimg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:.9cqw;padding:1cqw;text-align:center}
+.htmlbox{position:absolute;inset:0;overflow:hidden;background:#0d0f12}
+.htmlbox iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none;background:#0d0f12}
+.htmlbox.live iframe{pointer-events:auto}
+.empty{grid-column:1/-1;color:var(--mute);font-size:1.3cqw;margin:0}
+/* 마지막 */
+.s-end{align-content:center;justify-items:start;gap:1.6cqw}
+.s-end h2{margin:0;font-size:4.4cqw;letter-spacing:-.02em}
+.s-end p{margin:0;color:var(--mute);font-size:1.45cqw;max-width:56ch}
+.s-end ul{margin:0;padding:0;list-style:none;columns:3;column-gap:3cqw;font-size:1.15cqw;color:var(--mute)}
+.s-end li{break-inside:avoid;padding:.25cqw 0}
+.s-end .acts{display:flex;gap:1cqw;flex-wrap:wrap}
+/* 상세 */
+.detail{position:absolute;inset:0;background:var(--paper);z-index:3;display:grid;grid-template-rows:auto minmax(0,1fr);padding:2.4cqw 4.6cqw 3.4cqw;animation:zoom .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes zoom{0%{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.detail .bar{display:flex;align-items:center;gap:1cqw;margin-bottom:1.6cqw}
+.back{min-height:max(34px,3cqw);padding:0 max(12px,1.2cqw);border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font-size:max(12px,1.05cqw);cursor:pointer}
+.back:hover{border-color:var(--ink)}
+.detail .pos{margin-left:auto;font-size:max(12px,1cqw);color:var(--mute)}
+.step{width:max(34px,3cqw);height:max(34px,3cqw);border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:max(16px,1.5cqw);cursor:pointer;display:grid;place-items:center}
+.step:disabled{opacity:.3;cursor:default}
+.detail .body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3.2cqw;align-items:center;min-height:0}
+.detail .art{display:grid;place-items:center;height:100%;min-height:0}
+.frame{position:relative;background:#dde4ec;border-radius:2px;overflow:hidden;box-shadow:var(--canvas-up);display:grid}
+.frame img{display:block;max-width:100%;max-height:33cqw;object-fit:contain}
+.frame.wide{width:100%;aspect-ratio:16/9}
+.frame.tall{height:33cqw;aspect-ratio:9/16}
+.frame.sq{height:33cqw;aspect-ratio:1/1}
+.frame iframe.player{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.info{display:grid;gap:1.1cqw;align-content:center;min-height:0}
+.info .room{font-size:1.15cqw;color:var(--acc)}
+.info h3{margin:0;font-size:2.8cqw;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;word-break:keep-all}
+.meta{display:flex;flex-wrap:wrap;gap:.4cqw 1.4cqw;font-size:1.1cqw;color:var(--mute)}
+.prompt{font-size:1.08cqw;line-height:1.6;color:#39424b;background:var(--bg);border-left:2px solid var(--acc);padding:1cqw 1.2cqw;max-height:14cqw;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:.8cqw}
+.get{display:inline-flex;align-items:center;min-height:max(36px,3.4cqw);padding:0 max(14px,1.6cqw);background:var(--acc);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;font-size:max(13px,1.15cqw)}
+.copy{display:inline-flex;align-items:center;min-height:max(36px,3.4cqw);padding:0 max(12px,1.4cqw);border:1px solid var(--line);background:transparent;border-radius:4px;color:var(--ink);font-size:max(12px,1.05cqw);cursor:pointer;text-decoration:none}
+.copy:hover{border-color:var(--ink)}
+.note{font-size:max(12px,1cqw);color:var(--mute);min-height:1.4em;margin:0}
+/* 하단 */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px max(3vw,14px) 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.strip button{all:unset;flex:none;width:120px;aspect-ratio:16/9;border-radius:3px;overflow:hidden;cursor:pointer;position:relative;background:var(--paper);border:2px solid transparent;scroll-snap-align:center;opacity:.72;transition:opacity .2s}
+.strip button[aria-current=true]{border-color:var(--acc);opacity:1}
+.strip button:hover{opacity:1}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip .lab{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--ink);text-align:center;padding:4px;background:var(--paper)}
+.strip .cap{position:absolute;left:0;right:0;bottom:0;padding:2px 6px;font-size:11px;font-weight:600;color:#fff;background:linear-gradient(transparent,#000000a6)}
+.foot{display:flex;gap:12px;justify-content:space-between;padding:0 max(3vw,14px) 10px;font-size:12px;color:var(--mute)}
+.foot a{color:inherit}
+.state{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:1.5cqw;padding:4cqw}
+.state b{display:block;color:var(--ink);font-size:2.2cqw;margin-bottom:.8cqw}
+@media(max-width:700px){.top{flex-wrap:wrap}.rooms{order:3;flex-basis:100%}.mid{padding:4px 8px}.arrow{display:none}.stage{width:100%}.strip button{width:84px}}
+@media(prefers-reduced-motion:reduce){.slide,.detail{animation:none}.fr{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset=".55" stop-color="#7bd3a8"/><stop offset="1" stop-color="#d8344a"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><circle cx="16" cy="16" r="6" fill="#15181b"/></svg>
+    NoJI 디지털 에셋 갤러리
+  </div>
+  <nav class="rooms" id="rooms" aria-label="전시실로 이동"></nav>
+  <span class="count" id="count"></span>
+  <button class="btn" id="reload" title="구글 드라이브에서 다시 불러오기">드라이브 새로고침</button>
+  <button class="btn" id="full">전체 화면</button>
+</header>
+<main class="mid">
+  <button class="arrow l" id="prev" aria-label="이전">‹</button>
+  <section class="stage" id="stage" aria-live="polite"><div class="state"><div><b>구글 드라이브에서 작품을 불러오는 중…</b>잠시만 기다려 주세요.</div></div></section>
+  <button class="arrow r" id="next" aria-label="다음">›</button>
+</main>
+<footer>
+  <div class="strip" id="strip"></div>
+  <div class="foot"><span id="src">작품 출처: 구글 드라이브 '나의 디지털 에셋'</span><span id="upd"></span></div>
+</footer>
+<script>
+(() => {
+  const PER = 10;
+  const IMPORT_RE = /^갤러리 원본/;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const thumb = (id, w = 800) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+  const big = id => `https://lh3.googleusercontent.com/d/${id}=w2000`;
+  const view = id => `https://drive.google.com/file/d/${id}/view`;
+  const player = id => `https://drive.google.com/file/d/${id}/preview`;
+  const dl = id => `https://drive.google.com/uc?export=download&id=${id}`;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let CAT = null, ROOMS = [], ITEMS = [], SLIDES = [], cur = 0, detail = null, apiUrl = '';
+  const htmlCache = new Map();
+
+  function kindOf(f) {
+    const n = f.name.toLowerCase();
+    if (/\.(mp4|mov|webm|m4v)$/.test(n) || /^video\//.test(f.mime)) return 'video';
+    if (/\.html?$/.test(n)) return 'html';
+    return 'image';
+  }
+  function autoTitle(f, kind) {
+    const m = f.name.match(/^hf_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})\d{2}_/);
+    if (m) return `${+m[2]}/${+m[3]} ${m[4]}:${m[5]} ` + (kind === 'video' ? '생성 영상' : '생성 이미지');
+    return f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_]+/g, ' ').trim().slice(0, 60) || '이름 없는 작품';
+  }
+  function autoModel(f, kind) {
+    if (/^hf_/.test(f.name)) return kind === 'video' ? 'Seedance (Higgsfield)' : 'Higgsfield 이미지';
+    return kind === 'html' ? 'HTML 모션그래픽' : '드라이브 업로드';
+  }
+
+  function build(files) {
+    const byId = new Map(), byName = new Map();
+    CAT.items.forEach((c, idx) => { c._o = idx; if (c.id) byId.set(c.id, c); if (c.file) byName.set(c.file, c); });
+    ROOMS = CAT.rooms.map(r => ({ id: 'r' + r.no, no: r.no, title: r.title, desc: r.desc }));
+    const extra = new Map();
+    const used = new Set();
+    ITEMS = [];
+    for (const f of files) {
+      const kind = kindOf(f);
+      let c = byId.get(f.id) || byName.get(f.name);
+      if (c && used.has(c)) c = null;
+      let room;
+      if (c) { used.add(c); room = 'r' + c.room; }
+      else if (f.folder && !IMPORT_RE.test(f.folder)) {
+        const key = 'f:' + f.folder;
+        if (!extra.has(key)) extra.set(key, { id: key, title: f.folder.split('/').pop(), desc: `구글 드라이브 '나의 디지털 에셋/${f.folder}' 폴더` });
+        room = key;
+      } else room = kind === 'video' ? 'r8' : kind === 'html' ? 'r10' : 'r9';
+      ITEMS.push({
+        key: f.id, id: f.id, kind, room,
+        name: c ? c.title : autoTitle(f, kind),
+        model: c ? c.model : autoModel(f, kind),
+        ar: c ? c.ar : '', prompt: c && c.prompt || '',
+        cover: c && c.cover || 0, order: c ? c._o : 1e6, created: f.created || '', file: f.name, size: f.size,
+      });
+    }
+    // 아직 만들지 않은 작품(설치 예정)
+    CAT.items.filter(c => c.pending).forEach(c => ITEMS.push({ key: 'p' + c.i, kind: c.kind, room: 'r' + c.room, name: c.title, model: c.model, ar: c.ar, prompt: c.prompt || '', pending: true, order: c._o }));
+    ITEMS.sort((a, b) => a.order - b.order || String(b.created).localeCompare(String(a.created)));
+    let no = ROOMS.length;
+    for (const r of extra.values()) ROOMS.push({ ...r, no: ++no });
+    ROOMS = ROOMS.filter(r => ITEMS.some(i => i.room === r.id));
+    SLIDES = [{ kind: 'cover' }];
+    for (const r of ROOMS) {
+      const n = Math.max(1, Math.ceil(inRoom(r.id).length / PER));
+      for (let p = 0; p < n; p++) SLIDES.push({ kind: 'room', room: r.id, page: p, pages: n });
+    }
+    SLIDES.push({ kind: 'end' });
+  }
+  const inRoom = id => ITEMS.filter(i => i.room === id);
+  const live = () => ITEMS.filter(i => !i.pending);
+  const roomOf = id => ROOMS.find(r => r.id === id);
+
+  function tileArt(it, w = 640) {
+    if (it.pending) return '<div class="fr">설치 예정</div>';
+    if (it.kind === 'html') return `<div class="fr"><span class="tg">HTML</span><div class="htmlbox" data-html="${it.id}"></div></div>`;
+    const tag = it.kind === 'video' ? '<span class="tg">영상</span><span class="play" aria-hidden="true"></span>' : '';
+    return `<div class="fr">${tag}<img loading="lazy" alt="" src="${thumb(it.id, w)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'드라이브에서 미리보기를 만드는 중입니다'}))"></div>`;
+  }
+
+  function render(dir = 1) {
+    const s = SLIDES[cur];
+    const stage = $('#stage');
+    let html = '';
+    if (s.kind === 'cover') {
+      const pick = live().filter(i => i.kind !== 'html');
+      const covers = [...pick.filter(i => i.cover).sort((a, b) => a.cover - b.cover), ...pick.filter(i => !i.cover)].slice(0, 6);
+      html = `<div class="slide s-cover${dir < 0 ? ' back' : ''}"><div>
+        <h1>NoJI 디지털<br>에셋 갤러리</h1>
+        <p>유튜브, 블로그, 사내 발표, 쇼츠, 여행 브이로그에 바로 쓰는 영상과 이미지 소스를 전시실별로 걸었습니다.</p>
+        <div class="hint"><b>→</b> 키나 오른쪽 화살표로 전시실을 넘기고, 작품을 누르면 크게 볼 수 있습니다. 지금 <b>${live().length}</b>점 전시 중입니다.</div>
+        <div class="src">● 모든 작품은 구글 드라이브 '나의 디지털 에셋'에서 바로 불러옵니다</div>
+      </div><div class="wall">${covers.map((c, i) => `<div class="t${i + 1}"><img alt="" src="${thumb(c.id, i < 2 ? 1280 : 800)}"></div>`).join('')}</div></div>`;
+    } else if (s.kind === 'room') {
+      const r = roomOf(s.room), all = inRoom(s.room), list = all.slice(s.page * PER, s.page * PER + PER);
+      const label = r.no + '전시실' + (s.pages > 1 ? ` ${s.page + 1}/${s.pages}` : '');
+      html = `<div class="slide s-grid${dir < 0 ? ' back' : ''}">
+        <div class="hd"><span class="no">${esc(label)}</span><h2>${esc(r.title)}</h2><p>${esc(r.desc || '')}</p><span class="stat">${all.filter(i => !i.pending).length}점${all.some(i => i.pending) ? ` · 설치 예정 ${all.filter(i => i.pending).length}` : ''}</span></div>
+        <div class="tiles">${list.length ? list.map(it => `<button class="tile${it.pending ? ' pend' : ''}" data-key="${esc(it.key)}" ${it.pending ? 'tabindex="-1" aria-disabled="true"' : ''} aria-label="${esc(it.name)} 크게 보기">${tileArt(it)}<span class="lb">${esc(it.name)}</span></button>`).join('') : '<p class="empty">아직 걸린 작품이 없습니다.</p>'}</div></div>`;
+    } else {
+      const pend = ITEMS.filter(i => i.pending);
+      html = `<div class="slide s-end${dir < 0 ? ' back' : ''}">
+        <h2>${pend.length ? '설치 예정' : '관람을 마쳤습니다'}</h2>
+        <p>구글 드라이브 '나의 디지털 에셋' 폴더에 영상·이미지·HTML을 넣으면 5분 안에 이곳에 걸립니다. 드라이브에서 지우면 전시에서도 빠집니다. 하위 폴더를 만들어 넣으면 그 폴더 이름으로 새 전시실이 생깁니다.</p>
+        ${pend.length ? `<ul>${pend.map(p => `<li>${esc(roomOf(p.room)?.no ?? '')}전시실 · ${esc(p.name)}</li>`).join('')}</ul>` : ''}
+        <div class="acts"><button class="copy" data-go="0">처음으로</button><a class="copy" href="https://drive.google.com/drive/folders/${CAT.driveFolder}" target="_blank" rel="noopener">드라이브 폴더 열기</a></div></div>`;
+    }
+    stage.innerHTML = html;
+    if (detail) renderDetail();
+    mountHtml(stage);
+    syncChrome();
+  }
+
+  async function getHtml(id) {
+    if (!htmlCache.has(id)) htmlCache.set(id, fetch(`${apiUrl}?html=${encodeURIComponent(id)}`).then(r => r.json()).then(j => j.ok ? j.html : Promise.reject(j.error)));
+    return htmlCache.get(id);
+  }
+  function mountHtml(root) {
+    root.querySelectorAll('.htmlbox[data-html]').forEach(box => {
+      if (box.dataset.done) return; box.dataset.done = 1;
+      const f = document.createElement('iframe');
+      f.setAttribute('sandbox', 'allow-scripts');
+      f.setAttribute('loading', 'lazy');
+      f.title = 'HTML 모션그래픽';
+      const fit = () => { const w = box.clientWidth || 1; f.style.transform = `scale(${w / 1280})`; };
+      box.appendChild(f); fit(); new ResizeObserver(fit).observe(box);
+      getHtml(box.dataset.html).then(h => { f.srcdoc = h; }).catch(() => { box.innerHTML = '<div class="noimg" style="color:#cfd7e0">HTML을 불러오지 못했습니다</div>'; });
+    });
+  }
+
+  function syncChrome() {
+    const s = SLIDES[cur];
+    $('#count').textContent = `${cur + 1} / ${SLIDES.length}`;
+    $('#prev').disabled = cur === 0; $('#next').disabled = cur === SLIDES.length - 1;
+    const activeRoom = s.kind === 'room' ? s.room : s.kind;
+    document.querySelectorAll('#rooms button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === activeRoom)));
+    document.querySelectorAll('#strip button').forEach((b, i) => { const on = i === cur; b.setAttribute('aria-current', String(on)); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' }); });
+    if (location.hash !== '#s' + (cur + 1)) history.replaceState(null, '', '#s' + (cur + 1));
+  }
+  function chrome() {
+    $('#rooms').innerHTML = `<button data-room="cover">표지</button>` + ROOMS.map(r => `<button data-room="${esc(r.id)}">${esc(r.no)}전시실</button>`).join('');
+    $('#strip').innerHTML = SLIDES.map((s, i) => {
+      if (s.kind === 'cover') return `<button data-go="${i}" aria-label="1번 슬라이드 표지"><span class="lab">표지</span></button>`;
+      if (s.kind === 'end') return `<button data-go="${i}" aria-label="${i + 1}번 슬라이드 마지막"><span class="lab">${ITEMS.some(x => x.pending) ? '설치 예정' : '마지막'}</span></button>`;
+      const r = roomOf(s.room), first = inRoom(s.room).slice(s.page * PER).find(x => !x.pending && x.kind !== 'html');
+      const cap = r.no + '전시실' + (s.pages > 1 ? ' ' + (s.page + 1) : '');
+      return `<button data-go="${i}" aria-label="${i + 1}번 슬라이드 ${esc(cap)}">${first ? `<img loading="lazy" alt="" src="${thumb(first.id, 240)}"><span class="cap">${esc(cap)}</span>` : `<span class="lab">${esc(cap)}</span>`}</button>`;
+    }).join('');
+  }
+
+  function go(i, dir) {
+    const n = Math.max(0, Math.min(SLIDES.length - 1, i));
+    if (n === cur && !detail) return;
+    const d = dir ?? (n >= cur ? 1 : -1);
+    cur = n; detail = null; render(d);
+  }
+
+  // 상세 보기
+  function openDetail(key) {
+    const s = SLIDES[cur];
+    if (s.kind !== 'room') return;
+    detail = key; renderDetail();
+  }
+  function renderDetail() {
+    const s = SLIDES[cur], list = inRoom(s.room).filter(i => !i.pending);
+    const idx = list.findIndex(i => i.key === detail);
+    if (idx < 0) { detail = null; return; }
+    const it = list[idx], r = roomOf(it.room);
+    let art;
+    if (it.kind === 'image') {
+      art = `<div class="frame"><img alt="${esc(it.name)}" src="${big(it.id)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${thumb(it.id, 2000)}'}"></div>`;
+    } else if (it.kind === 'video') {
+      const cls = it.ar === '9:16' ? 'tall' : it.ar === '1:1' ? 'sq' : 'wide';
+      art = `<div class="frame ${cls}"><iframe class="player" src="${player(it.id)}" allow="autoplay; fullscreen" allowfullscreen title="${esc(it.name)}"></iframe></div>`;
+    } else {
+      art = `<div class="frame wide"><div class="htmlbox live" data-html="${it.id}"></div></div>`;
+    }
+    const meta = [it.model, it.ar, it.kind === 'video' ? '영상' : it.kind === 'html' ? 'HTML' : '이미지', it.size ? (it.size / 1048576).toFixed(1) + 'MB' : ''].filter(Boolean);
+    const el = document.createElement('div');
+    el.className = 'detail'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', it.name + ' 상세');
+    el.innerHTML = `<div class="bar"><button class="back" data-act="close">← ${esc(r.no)}전시실로</button>
+      <span class="pos">${idx + 1} / ${list.length}</span>
+      <button class="step" data-act="prev" ${idx === 0 ? 'disabled' : ''} aria-label="이전 작품">‹</button>
+      <button class="step" data-act="next" ${idx === list.length - 1 ? 'disabled' : ''} aria-label="다음 작품">›</button></div>
+      <div class="body"><div class="art">${art}</div><div class="info">
+        <div class="room">${esc(r.no)}전시실 · ${esc(r.title)}</div>
+        <h3>${esc(it.name)}</h3>
+        <div class="meta">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>
+        ${it.prompt ? `<div class="prompt" id="pr">${esc(it.prompt)}</div>` : ''}
+        <div class="acts">
+          <a class="get" href="${dl(it.id)}" target="_blank" rel="noopener">원본 받기</a>
+          <a class="copy" href="${view(it.id)}" target="_blank" rel="noopener">드라이브에서 열기</a>
+          ${it.prompt ? '<button class="copy" data-act="copy">프롬프트 복사</button>' : ''}
+        </div>
+        <p class="note" id="note">${esc(it.file || '')}</p>
+      </div></div>`;
+    el.dataset.list = idx;
+    const stage = $('#stage');
+    stage.querySelector('.detail')?.remove();
+    stage.appendChild(el);
+    mountHtml(el);
+    el.querySelector('[data-act="close"]').focus({ preventScroll: true });
+  }
+  function stepDetail(d) {
+    const s = SLIDES[cur], list = inRoom(s.room).filter(i => !i.pending);
+    const idx = list.findIndex(i => i.key === detail), n = idx + d;
+    if (n >= 0 && n < list.length) { detail = list[n].key; renderDetail(); }
+  }
+  function closeDetail() {
+    const k = detail; detail = null; $('#stage .detail')?.remove();
+    $(`#stage .tile[data-key="${CSS.escape(k || '')}"]`)?.focus({ preventScroll: true });
+  }
+
+  // 이벤트
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('button, a'); if (!t) return;
+    if (t.dataset.go !== undefined) return go(+t.dataset.go);
+    if (t.dataset.room) { const i = t.dataset.room === 'cover' ? 0 : SLIDES.findIndex(s => s.room === t.dataset.room); return go(i); }
+    if (t.classList.contains('tile') && !t.classList.contains('pend')) return openDetail(t.dataset.key);
+    const a = t.dataset.act;
+    if (a === 'close') return closeDetail();
+    if (a === 'prev') return stepDetail(-1);
+    if (a === 'next') return stepDetail(1);
+    if (a === 'copy') {
+      const txt = $('#pr')?.textContent || '';
+      try { await navigator.clipboard.writeText(txt); $('#note').textContent = '프롬프트를 복사했습니다.'; }
+      catch { const r = document.createRange(); r.selectNodeContents($('#pr')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#note').textContent = '선택된 프롬프트를 복사하세요.'; }
+    }
+  });
+  $('#prev').onclick = () => go(cur - 1, -1);
+  $('#next').onclick = () => go(cur + 1, 1);
+  $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen().catch(() => {}) : document.documentElement.requestFullscreen?.().catch(() => {});
+  $('#reload').onclick = () => load(true);
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea')) return;
+    if (detail) {
+      if (e.key === 'Escape') closeDetail();
+      else if (e.key === 'ArrowRight') stepDetail(1);
+      else if (e.key === 'ArrowLeft') stepDetail(-1);
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1, 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1, -1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(SLIDES.length - 1);
+  });
+  let tx = null;
+  $('#stage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  $('#stage').addEventListener('touchend', e => { if (tx === null || detail) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  addEventListener('hashchange', () => { const m = location.hash.match(/^#s(\d+)$/); if (m && +m[1] - 1 !== cur) go(+m[1] - 1); });
+
+  async function load(fresh) {
+    const btn = $('#reload'); btn.disabled = true; btn.textContent = '불러오는 중…';
+    try {
+      if (!CAT) CAT = await fetch('catalog.json?t=' + Math.floor(Date.now() / 6e4)).then(r => r.json());
+      apiUrl = CAT.api;
+      const res = await fetch(apiUrl + (fresh ? '?fresh=1' : '')).then(r => r.json());
+      if (!res.ok) throw new Error(res.error || '목록 오류');
+      build(res.files);
+      chrome();
+      const m = location.hash.match(/^#s(\d+)$/);
+      cur = Math.min(SLIDES.length - 1, Math.max(0, m ? +m[1] - 1 : cur));
+      detail = null; render(1);
+      const d = new Date(res.updated);
+      $('#upd').textContent = `드라이브 ${res.files.length}개 파일 · ${d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })} 기준`;
+    } catch (err) {
+      $('#stage').innerHTML = `<div class="state"><div><b>구글 드라이브 목록을 불러오지 못했습니다</b>${esc(err.message || err)}<br>잠시 후 '드라이브 새로고침'을 눌러 주세요.</div></div>`;
+    } finally { btn.disabled = false; btn.textContent = '드라이브 새로고침'; }
+  }
+  load(false);
+})();
+</script>
+</body>
+</html>
