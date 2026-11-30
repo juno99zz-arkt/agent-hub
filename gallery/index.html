@@ -273,7 +273,10 @@ box-shadow:0 40px 60px -40px #1c283873,0 2px 8px #1c28381f;border-radius:6px;ove
       f.setAttribute('sandbox', 'allow-scripts');
       f.setAttribute('loading', 'lazy');
       f.title = 'HTML 모션그래픽';
-      const fit = () => { const w = box.clientWidth || 1; f.style.transform = `scale(${w / 1280})`; };
+      const fit = () => {
+        const w = box.clientWidth || 1, h = box.clientHeight || 1, s = Math.max(w / 1280, h / 720);
+        f.style.transform = `translate(${(w - 1280 * s) / 2}px, ${(h - 720 * s) / 2}px) scale(${s})`;
+      };
       box.appendChild(f); fit(); new ResizeObserver(fit).observe(box);
       getHtml(box.dataset.html).then(h => { f.srcdoc = h; }).catch(() => { box.innerHTML = '<div class="noimg" style="color:#cfd7e0">HTML을 불러오지 못했습니다</div>'; });
     });
