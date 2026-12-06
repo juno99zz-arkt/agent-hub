@@ -371,17 +371,17 @@
    ]
   },
   {
-   "name": "메일·유튜브·카톡 수집",
+   "name": "메일·유튜브 수집",
    "kind": "Collectors",
    "cat": "시스템",
    "type": "auto",
    "manual": true,
-   "desc": "Gemini 예약 작업이 메일·유튜브·카카오톡 요약을 Drive를 거쳐 볼트 Inbox에 올립니다.",
+   "desc": "Gemini 예약 작업이 메일·유튜브 요약을 Drive를 거쳐 볼트 Inbox에 올립니다. 기존 Gemini 카카오톡 수집의 활성 여부는 미확인입니다.",
    "tags": [
     "Gemini",
     "Drive _Obsidian_Bridge"
    ],
-   "sched": "매일 22:00 메일 · 일 07:00 유튜브 · 4시간 카톡",
+   "sched": "매일 22:00 메일 · 일 07:00 유튜브",
    "vault": [
     {
      "kind": "commit",
@@ -389,14 +389,22 @@
      "msg": "docs(gemini)",
      "label": "Gemini 동기화",
      "warnHours": 30
-    },
-    {
-     "kind": "commit",
-     "path": "0. Inbox/Inbox_messenger",
-     "label": "카카오톡 요약",
-     "warnHours": 72
     }
    ]
+  },
+  {
+   "name": "카카오톡 주간 수집",
+   "kind": "Manual weekly",
+   "cat": "시스템",
+   "type": "manual",
+   "manual": true,
+   "desc": "금요일 알림을 받고 사용자가 카톡 수집 시작을 요청합니다. 화면은 대화 내보내기와 미수신 중요 첨부를 받을 때만 사용하며, 분석과 보고 중에는 PC를 사용할 수 있습니다. 화면 제어가 끊기면 자동으로 되찾지 않습니다.",
+   "tags": [
+    "Aside",
+    "사용자 시작",
+    "화면 단계 분리"
+   ],
+   "sched": "금 21:00 알림 · 미완료 시 토 21:00 보충 · 사용자 시작"
   }
  ],
  "schedule": [
@@ -637,11 +645,6 @@
  ],
  "todos": [
   {
-   "title": "카카오톡 요약 수집 확인",
-   "detail": "Gemini 예약 작업에서 4시간 스케줄러·내보내기 메일 확인 (11/9 이후 새 요약 없음, 4주째)",
-   "until": "2026-12-12"
-  },
-  {
    "title": "AI 작업기록 '진행 중' 3건 정리",
    "detail": "Aside 11/22 두 건(Google 로그인 비밀번호 건너뛰기 확인·Invest 11/22 분석), Claude 11/24 한 건(전화영어 복습 자동화)을 완료·중단으로 닫기 (2주째)",
    "until": "2026-12-12"
@@ -673,3 +676,4 @@
   }
  ]
 }
+
