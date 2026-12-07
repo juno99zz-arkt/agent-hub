@@ -674,6 +674,9 @@
    "name": "캘린더 연동 토큰",
    "expires": "2027-10-18"
   }
- ]
+ ],
+ "admin": {
+  "url": "https://script.google.com/macros/s/AKfycbx0erAOoMWOBA6H7u5OuVShZ8zkj35rXoXKE-99HNKzhjPAwSjXai1Gf3htt2XF_Qm3/exec",
+  "note": "NoJI 관리자 화면 — 내 구글 계정으로만 열림"
+ }
 }
-
