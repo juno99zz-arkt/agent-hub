@@ -125,10 +125,11 @@ own commits (GitHub API fields, generated `status.json`) are therefore treated a
   `vbscript:`, `file:`) or an unparsable value comes back as an empty string, and the caller then
   renders that row as plain, unlinked content instead of an anchor — the control fails closed.
   Relative paths and fragment links resolve against this page and therefore still pass. The same
-  helper guards the two navigations that do not go through an anchor: the tile "open" action falls
-  back to the detail panel instead of calling `window.open` with a rejected value, and the admin
-  button passes the helper before its `https://script.google.com/` prefix test (4.3), so a data edit
-  cannot repoint it at another host or introduce a non-HTTP scheme. Fields that are only displayed
+  helper also guards navigation that a rendered anchor template does not produce: a card's "open"
+  button falls back to the detail panel instead of calling `window.open` with a rejected value, and
+  the admin button — an anchor whose `href` is assigned by script — passes the helper before its
+  `https://script.google.com/` prefix test (4.3), so a data edit cannot repoint it at another host
+  or introduce a non-HTTP scheme. Fields that are only displayed
   (the address line in the detail panel) are escaped but never linked. Any new field added to
   `registry.json` or the generated status document is a new injection surface and is reviewed as
   one.
