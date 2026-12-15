@@ -111,6 +111,10 @@ own commits (GitHub API fields, generated `status.json`) are therefore treated a
 
 - All textual interpolation goes through an escaping helper before insertion. Fields that land in
   attributes (`title`, `aria-label`, `data-*`) are escaped with quote handling included.
+- Values that reach a `class` attribute (`j.state`, status levels) come from a small enumerated set
+  that the aggregation script assigns from GitHub conclusions; they are not free text. This is the
+  one place where interpolation skips the helper, and the enumeration is what makes that
+  acceptable — a new state value added to the script is reviewed with that in mind.
 - Inline SVG icons are authored constants, not derived from data.
 - **Review focus:** URL-bearing fields (`url`, `link`, workflow html URLs) must be restricted to
   `http`/`https` before being placed in an `href`, so that a hostile or mistyped value cannot
@@ -144,8 +148,8 @@ data plane an injection surface for anything that later reads it.
   `raw.githubusercontent.com`, and this repository's own files. The `status.mjs` job iterates a
   fixed target list derived from `registry.json`, not from remote input.
 - Repository paths used in API calls come from the operator's registry, not from user input.
-- Browser-side navigation leaves the origin only through anchors marked `rel="noopener"`, in a new
-  tab.
+- Browser-side navigation leaves the origin only through anchors marked `rel="noopener"` in a new
+  tab, plus one `window.open` call that passes the `noopener` window feature.
 - Google Apps Script web app URLs are accepted only if they start with `https://script.google.com/`
   before being placed in the admin button, so a data edit cannot repoint that control at an
   arbitrary host. Authorisation for those endpoints lives with Google (deployment-level "who has
