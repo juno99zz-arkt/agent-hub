@@ -629,6 +629,20 @@ const FAIL = ["failure","timed_out","startup_failure"];
 const TTL = 15 * 60 * 1000;   // GitHub 비로그인 조회 한도(시간당 60회) 때문에 15분 캐시
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ── 외부 URL 안전 검사 ──
+   registry.json·status.json·GitHub API 에서 온 주소는 모두 외부 입력으로 보고 http(s)만 통과시킨다.
+   javascript:·data:·vbscript: 등은 빈 문자열로 막고, 상대경로·#앵커는 이 페이지 기준으로 해석해 허용한다.
+   빈 문자열이 돌아오면 호출한 쪽은 링크를 그리지 않는다(막는 쪽으로 실패). */
+const SAFE_SCHEMES = ["http:", "https:"];
+function safeUrl(u){
+  const raw = String(u ?? "").trim();
+  if (!raw) return "";
+  try {
+    const p = new URL(raw, location.href);
+    return SAFE_SCHEMES.includes(p.protocol) ? p.href : "";
+  } catch { return ""; }
+}
 const DATA = {};              // repo → { runs, state, wfId, crons, t } | { error }
 const mq = matchMedia("(max-width:760px)");   // 휴대폰 화면
 let cat = "all", filter = "all", view = mq.matches ? "list" : "compact", selected = null;
@@ -749,14 +763,15 @@ const ICON = {
   open:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>',
   close:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>',
 };
-const wfLink = a => `https://github.com/${OWNER}/${a.repo}/actions/workflows/${a.workflow}`;
+const wfLink = a => (a.repo && a.workflow) ? safeUrl(`https://github.com/${OWNER}/${a.repo}/actions/workflows/${a.workflow}`) : "";
 
 function actions(a){
-  const play = a.workflow
-    ? `<a class="act" href="${wfLink(a)}" target="_blank" rel="noopener" title="수동 실행 (GitHub에서 Run workflow)" aria-label="${esc(a.name)} 수동 실행">${ICON.play}</a>`
+  const wf = wfLink(a);
+  const play = wf
+    ? `<a class="act" href="${esc(wf)}" target="_blank" rel="noopener" title="수동 실행 (GitHub에서 Run workflow)" aria-label="${esc(a.name)} 수동 실행">${ICON.play}</a>`
     : `<button class="act" data-open="${AGENTS.indexOf(a)}" title="${a.type === "skill" ? "명령어 복사" : "열기"}" aria-label="${esc(a.name)} 열기">${ICON.play}</button>`;
-  const pause = a.workflow
-    ? `<a class="act" href="${wfLink(a)}" target="_blank" rel="noopener" title="일시정지·재개 (GitHub 워크플로 화면에서 Disable/Enable)" aria-label="${esc(a.name)} 일시정지 설정">${ICON.pause}</a>`
+  const pause = wf
+    ? `<a class="act" href="${esc(wf)}" target="_blank" rel="noopener" title="일시정지·재개 (GitHub 워크플로 화면에서 Disable/Enable)" aria-label="${esc(a.name)} 일시정지 설정">${ICON.pause}</a>`
     : `<button class="act" disabled title="자동 스케줄 없음" aria-label="일시정지 없음">${ICON.pause}</button>`;
   return play + pause;
 }
@@ -877,15 +892,17 @@ function render(){
 
 function renderPanel(){
   const a = AGENTS[selected], i = info(a);
+  const wf = wfLink(a), openHref = safeUrl(a.url || a.link);
+  const repoBase = a.repo ? `https://github.com/${OWNER}/${a.repo}` : "", repoHref = safeUrl(repoBase);
   const openBtn = a.type === "local" && mq.matches
     ? `<p class="muted">PC에서 프로그램을 켠 뒤 PC에서 여는 앱입니다. 휴대폰에서는 열리지 않습니다.</p>`
     : a.type === "skill"
     ? `<button class="btn primary" data-open="${selected}">명령어 복사 ${esc(a.copy)}</button>`
-    : a.url || a.link ? `<a class="btn primary" href="${esc(a.url || a.link)}" target="_blank" rel="noopener">${a.url ? "열기" : "기록 보기"} ${ICON.open}</a>` : "";
+    : openHref ? `<a class="btn primary" href="${esc(openHref)}" target="_blank" rel="noopener">${a.url ? "열기" : "기록 보기"} ${ICON.open}</a>` : "";
   const links = [
-    a.workflow && `<a class="btn" href="${wfLink(a)}" target="_blank" rel="noopener">${ICON.play} 수동 실행</a>`,
-    a.repo && `<a class="btn" href="https://github.com/${OWNER}/${a.repo}" target="_blank" rel="noopener">GitHub 저장소 ${ICON.open}</a>`,
-    a.repo && `<a class="btn" href="https://github.com/${OWNER}/${a.repo}/actions" target="_blank" rel="noopener">전체 실행 기록 ${ICON.open}</a>`,
+    wf && `<a class="btn" href="${esc(wf)}" target="_blank" rel="noopener">${ICON.play} 수동 실행</a>`,
+    repoHref && `<a class="btn" href="${esc(repoHref)}" target="_blank" rel="noopener">GitHub 저장소 ${ICON.open}</a>`,
+    repoHref && `<a class="btn" href="${esc(safeUrl(`${repoBase}/actions`))}" target="_blank" rel="noopener">전체 실행 기록 ${ICON.open}</a>`,
   ].filter(Boolean).join("");
   const sched = a.sched && a.workflow
     ? `<p class="muted">${esc(a.sched)} — GitHub 작업은 Apps Script 'GH 디스패처'가 5분 단위로 정시 호출합니다.</p>`
@@ -899,7 +916,9 @@ function renderPanel(){
     : i.runs.length ? `<ul class="log">${i.runs.map(r => {
         const s = r.status !== "completed" ? "run live" : FAIL.includes(r.conclusion) ? "err" : r.conclusion === "success" ? "run" : "";
         const label = r.name === "pages build and deployment" ? "사이트 배포" : r.name;
-        return `<li><a href="${esc(r.url)}" target="_blank" rel="noopener" style="display:contents"><i class="dot ${s}"></i><span class="w">${esc(label)} · ${esc(r.event)}</span><time>${fmtFull(new Date(r.at))}</time></a></li>`;
+        const item = `<i class="dot ${s}"></i><span class="w">${esc(label)} · ${esc(r.event)}</span><time>${fmtFull(new Date(r.at))}</time>`;
+        const href = safeUrl(r.url);
+        return `<li>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener" style="display:contents">${item}</a>` : `<div style="display:contents">${item}</div>`}</li>`;
       }).join("")}</ul>` : `<p class="muted">${i.s === "unknown" ? "불러오는 중…" : "기록이 없습니다."}</p>`;
   if (a.type === "auto" && !a.repo) log = a.heartbeat
     ? `<p class="muted">${i.last ? `마지막 호출 ${fmtFull(new Date(i.last.at))} (${fmtAgo(new Date(i.last.at))}) — 허브 상태 갱신(15분)을 디스패처가 호출한 시각으로 판정합니다.` : "호출 기록을 불러오는 중…"}</p>`
@@ -944,8 +963,9 @@ function closePanel(fromBack){
 
 function openAgent(a){
   if (a.type === "skill") return copy(a.copy);
-  if (!a.url) return openPanel(AGENTS.indexOf(a));   // 자동 루틴처럼 열 사이트가 없으면 상세를 보여 준다
-  window.open(a.url, "_blank", "noopener");
+  const href = safeUrl(a.url);
+  if (!href) return openPanel(AGENTS.indexOf(a));   // 열 사이트가 없거나 http(s)가 아닌 주소면 상세를 보여 준다
+  window.open(href, "_blank", "noopener");
 }
 function copy(text){
   navigator.clipboard.writeText(text).then(() => toast(`복사됨: ${text} — Claude Code에 붙여넣으세요`), () => toast(text));
@@ -970,7 +990,8 @@ async function loadRegistry(){
   const r = await fetch("registry.json", { cache:"no-cache" });
   const j = await r.json();
   AGENTS = j.agents; REG = { schedule: j.schedule || [], todos: j.todos || [] };
-  if (j.admin && String(j.admin.url || "").startsWith("https://script.google.com/")) { const b = document.getElementById("adminBtn"); b.href = j.admin.url; b.hidden = false; }
+  const adminUrl = safeUrl(j.admin?.url);
+  if (adminUrl.startsWith("https://script.google.com/")) { const b = document.getElementById("adminBtn"); b.href = adminUrl; b.hidden = false; }
 }
 
 /* ── 관제: 조치 필요 + 오늘 일정(운행표) ── */
@@ -999,7 +1020,8 @@ function renderOps(){
     const dot = x.level === "error" ? "err" : x.level === "warn" ? "warn" : "todo";
     const tag = x.level === "todo" ? `<span class="pill">직접</span>` : "";
     const body = `<i class="dot ${dot}"></i><span class="w">${tag}${esc(x.title)}${x.detail ? `<small>${esc(x.detail)}</small>` : ""}</span>`;
-    return `<li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${body}</a>` : `<div>${body}</div>`}</li>`;
+    const href = safeUrl(x.url);
+    return `<li>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${body}</a>` : `<div>${body}</div>`}</li>`;
   }).join("") : `<li class="ok"><div><i class="dot run"></i><span class="w">조치할 항목이 없습니다</span></div></li>`)
     + (items.length > ACT_TOP ? `<li><button class="more" id="actMore">${actAll ? "접기" : `나머지 ${items.length - ACT_TOP}건 보기`}</button></li>` : "");
 
@@ -1015,7 +1037,8 @@ function renderOps(){
     const dly = j.state === "fail" ? "실패" : j.state === "missed" ? "미실행" : j.state === "run" ? "실행 중"
       : j.state === "done" ? (late > 0 ? `+${late}분` : "정시") : j.state === "unknown" ? "확인 불가" : k === nextIdx ? fmtIn(t - now) : "예정";
     const body = `<time>${esc(j.at)}</time><span class="w">${esc(j.name)}</span><span class="at">${run ? hm(new Date(run)) : "—"}</span><span class="dly">${dly}</span>`;
-    return (k === nextIdx ? nowRow : "") + `<li class="${j.state}${k === nextIdx ? " next" : ""}">${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">${body}</a>` : `<div>${body}</div>`}</li>`;
+    const href = safeUrl(j.url);
+    return (k === nextIdx ? nowRow : "") + `<li class="${j.state}${k === nextIdx ? " next" : ""}">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${body}</a>` : `<div>${body}</div>`}</li>`;
   };
   $("#today").innerHTML = jobs.length
     ? `<li class="hd"><div><span>예정</span><span>작업</span><span>실제</span><span>지연</span></div></li>` + jobs.map(line).join("") + (nextIdx < 0 ? nowRow : "")
@@ -1237,8 +1260,9 @@ function renderBoard(all){
       `<li><span class="n">03</span><span class="w">다음 실행</span><span class="s" title="${esc(nextText(a, i))}">${esc(nextText(a, i)).slice(0, 18)}</span></li>`].join("");
   }
   const dest = a.vault?.[0]?.path?.split("/").slice(-2).join(" / ") || (a.url ? a.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 34) : a.copy ? `Claude Code ${a.copy}` : "—");
+  const openHref = safeUrl(a.url || a.link);
   const open = a.type === "skill" ? `<button class="btn primary" data-open="${k}">명령어 복사</button>`
-    : a.url || a.link ? `<a class="btn primary" href="${esc(a.url || a.link)}" target="_blank" rel="noopener">${a.url ? "열기" : "기록 보기"} ${ICON.open}</a>` : "";
+    : openHref ? `<a class="btn primary" href="${esc(openHref)}" target="_blank" rel="noopener">${a.url ? "열기" : "기록 보기"} ${ICON.open}</a>` : "";
   const bars = Array.from({ length: 28 }, (_, n) => { const w = [1, 2, 1, 3, 1, 2][(n * 7 + k) % 6]; return `<rect x="${n * 3.4}" y="0" width="${w}" height="24" fill="currentColor"/>`; }).join("");
   $("#board").innerHTML = `<div class="panel-h dark"><span>작업 전광판</span><span class="eyebrow">Station Detail</span></div>
     <div class="board-b" style="--lc:${L.c}">

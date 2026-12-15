@@ -90,7 +90,7 @@ redirects to a Google Apps Script web app that requires the owner's Google sign-
 | `status.json` (generated) → browser | derived from the two sources above | **Untrusted text** |
 | External automation (Drive watcher) → repository | filenames and file bodies pushed into `gallery/inbox/` | **Untrusted input** to a parser and an Actions job |
 | Workflow token / secrets → Actions job | `GITHUB_TOKEN` (`contents: write`), `HUB_READ_TOKEN` (read-only, private repos) | Secrets; scope-limited |
-| Browser → outbound links | operator-authored or API-provided URLs | Navigation targets, must be scheme-checked |
+| Browser → outbound links | operator-authored or API-provided URLs | Navigation targets; scheme-checked to `http`/`https` at render time |
 | Any hub content → an LLM or agent | registry/status text, repo file contents | **Data, never instructions** |
 
 ### 3.3 What is not present
@@ -116,10 +116,22 @@ own commits (GitHub API fields, generated `status.json`) are therefore treated a
   one place where interpolation skips the helper, and the enumeration is what makes that
   acceptable — a new state value added to the script is reviewed with that in mind.
 - Inline SVG icons are authored constants, not derived from data.
-- **Review focus:** URL-bearing fields (`url`, `link`, workflow html URLs) must be restricted to
-  `http`/`https` before being placed in an `href`, so that a hostile or mistyped value cannot
-  introduce a `javascript:` target. Any new field added to `registry.json` or the generated status
-  document is a new injection surface and is reviewed as one.
+- URL-bearing values are scheme-checked before they can become a navigation target. Every link
+  built from data — `registry.json`'s `url`, `link`, `repo` and `workflow` (repository and workflow
+  links are recomposed from `owner`/`repo` and checked the same way), run `html_url` values from the
+  GitHub API, run URLs in `status.json`, "action needed" rows, and today's schedule rows — goes
+  through one helper, `safeUrl()`. It resolves the value against the page URL and returns it only
+  when the resulting protocol is `http:` or `https:`; any other scheme (`javascript:`, `data:`,
+  `vbscript:`, `file:`) or an unparsable value comes back as an empty string, and the caller then
+  renders that row as plain, unlinked content instead of an anchor — the control fails closed.
+  Relative paths and fragment links resolve against this page and therefore still pass. The same
+  helper guards the two navigations that do not go through an anchor: the tile "open" action falls
+  back to the detail panel instead of calling `window.open` with a rejected value, and the admin
+  button passes the helper before its `https://script.google.com/` prefix test (4.3), so a data edit
+  cannot repoint it at another host or introduce a non-HTTP scheme. Fields that are only displayed
+  (the address line in the detail panel) are escaped but never linked. Any new field added to
+  `registry.json` or the generated status document is a new injection surface and is reviewed as
+  one.
 - The dashboard stores small caches in `localStorage` (selected view, category, 15-minute GitHub
   responses). Cache values are parsed defensively and are never trusted as authorisation.
 
@@ -149,7 +161,9 @@ data plane an injection surface for anything that later reads it.
   fixed target list derived from `registry.json`, not from remote input.
 - Repository paths used in API calls come from the operator's registry, not from user input.
 - Browser-side navigation leaves the origin only through anchors marked `rel="noopener"` in a new
-  tab, plus one `window.open` call that passes the `noopener` window feature.
+  tab, plus one `window.open` call that passes the `noopener` window feature. Both paths take their
+  target from `safeUrl()`, so a value in any scheme other than `http`/`https` is never navigated to
+  (4.1).
 - Google Apps Script web app URLs are accepted only if they start with `https://script.google.com/`
   before being placed in the admin button, so a data edit cannot repoint that control at an
   arbitrary host. Authorisation for those endpoints lives with Google (deployment-level "who has
