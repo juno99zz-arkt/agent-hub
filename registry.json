@@ -349,6 +349,20 @@
    "private": true
   },
   {
+   "name": "위키 지도",
+   "kind": "Vault Map",
+   "cat": "시스템",
+   "type": "web",
+   "desc": "옵시디언 볼트의 폴더·노트 구조를 면적 트리맵으로 보여줍니다. 수집함과 Wiki의 균형, 고아 노트·깨진 링크·허브 노트를 한눈에 봅니다. 저장된 볼트 스냅샷이 바로 열리고, 로컬 볼트를 불러오면 지금 상태를 봅니다.",
+   "tags": [
+    "Claude 아티팩트(비공개)",
+    "볼트 스냅샷",
+    "본문 미포함"
+   ],
+   "url": "https://claude.ai/artifact/3P7xC9UnkZZChVBdQGu2Bi",
+   "sched": "스냅샷 수동 갱신"
+  },
+  {
    "name": "통화·녹음 정리",
    "kind": "Call Notes",
    "cat": "생활",
