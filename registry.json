@@ -725,15 +725,7 @@
    "since": "2026-11-27"
   }
  ],
- "todos": [
-  {
-   "title": "전화영어 복습 웹앱 배포 (Apps Script)",
-   "detail": "통화 정리 Agent 프로젝트에 EnglishCoach.gs·english.html 붙여넣기 → 배포 > 웹 앱(실행: 나 · 액세스: 나만). 파일은 spark-harness src/call-agent (5주째)",
-   "until": "2026-12-26",
-   "since": "2026-11-20",
-   "asked": 2
-  }
- ],
+ "todos": [],
  "tokens": [
   {
    "name": "GH 디스패처 PAT (Apps Script GH_TOKEN)",
