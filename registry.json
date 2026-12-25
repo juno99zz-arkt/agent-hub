@@ -315,6 +315,57 @@
    "repo": "meeting-minutes"
   },
   {
+   "name": "Claude Duet 비서실",
+   "kind": "AI Hub",
+   "cat": "시스템",
+   "type": "manual",
+   "manual": true,
+   "desc": "모든 AI 지시를 받는 한 창구입니다. 요청을 직접 할 일과 맡길 일로 나누고, 맡긴 일은 지시번호(T번호)로 묶어 회신을 따로 검증한 뒤 결론만 보고합니다. 매일 밤 하루 기록을 볼트에 남깁니다.",
+   "tags": [
+    "Claude Duet",
+    "T번호 지시·검증",
+    "클라우드 스레드"
+   ],
+   "sched": "수시 · 하루 기록 매일 밤",
+   "vault": [
+    {
+     "kind": "file",
+     "path": "0. Inbox/Inbox_AI",
+     "name": "Claude-Duet-하루기록",
+     "label": "Duet 하루 기록",
+     "maxDays": 1
+    }
+   ]
+  },
+  {
+   "name": "닷츠 자동화 감시",
+   "kind": "Monitor",
+   "cat": "시스템",
+   "type": "auto",
+   "manual": true,
+   "desc": "정기 작업과 허브·볼트 기록을 매일 점검하고, 새로 생기거나 나빠진 이상만 근거와 함께 보고합니다. 운영 설정은 고치지 않는 감시 전용입니다(12/24 결정).",
+   "tags": [
+    "닷츠",
+    "감시 전용",
+    "볼트 기록"
+   ],
+   "sched": "매일 09:00 · 금 18:00"
+  },
+  {
+   "name": "볼트 읽기 사본",
+   "kind": "Vault Mirror",
+   "cat": "시스템",
+   "type": "auto",
+   "manual": true,
+   "desc": "GitHub 볼트를 구글 드라이브의 읽기용 사본으로 15분마다 한 방향 복사합니다. 노트북 없이 휴대폰 드라이브 앱과 다른 AI가 볼트를 읽을 수 있습니다. 드라이브에서 고친 내용은 GitHub로 돌아가지 않습니다.",
+   "tags": [
+    "Apps Script",
+    "한 방향 복사",
+    "12/25 시작"
+   ],
+   "sched": "15분마다 (Apps Script)"
+  },
+  {
    "name": "할 일 수집",
    "kind": "Task Digest",
    "cat": "시스템",
@@ -384,9 +435,10 @@
    "cat": "생활",
    "type": "auto",
    "manual": true,
-   "desc": "FolderSync로 올라온 통화·녹음 파일을 Apps Script와 Gemini가 요약해 볼트에 기록합니다.",
+   "desc": "FolderSync로 드라이브에 올라온 통화·녹음 파일을 통화 정리 Agent(Apps Script)가 감지하고, GitHub Actions에서 Gemini로 전사·요약해 볼트에 기록합니다(11/22부터 길이와 관계없이 전사).",
    "tags": [
     "Apps Script",
+    "GitHub Actions",
     "Gemini",
     "거의 실시간"
    ],
