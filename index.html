@@ -569,7 +569,7 @@
   .hero .upd{color:var(--muted);background:rgba(255,255,255,.7);padding:2px 8px;border-radius:999px}
 
   /* 구역 제목 */
-  .sec{margin-top:36px}
+  .sec{margin-top:36px;scroll-margin-top:calc(72px + env(safe-area-inset-top))}
   .sec-h{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
   .sec-h h2{font-size:22px;line-height:28px;font-weight:800;letter-spacing:-.03em}
   .sec-sub{font-size:13px;color:var(--dim)}
@@ -578,7 +578,7 @@
   .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:auto;max-width:none;margin:0;padding:0;background:none;border:0;border-radius:0;position:static;overflow:visible}
   .tabs .ctile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;height:132px;padding:14px;border-radius:20px;overflow:hidden;
     background:#ccc var(--img) center/cover;color:#fff;text-align:left;font-weight:500;box-shadow:inset 0 4px 0 var(--c),var(--shadow);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-  .tabs .ctile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,18,0) 28%,rgba(10,12,18,.66) 100%)}
+  .tabs .ctile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,18,0) 22%,rgba(10,12,18,.74) 100%)}
   .tabs .ctile>*{position:relative}
   .tabs .ctile:hover{color:#fff;transform:translateY(-2px)}
   .tabs .ctile[aria-selected="true"]{background:#ccc var(--img) center/cover;color:#fff;font-weight:500;box-shadow:inset 0 0 0 3px var(--c),0 6px 18px rgba(23,26,33,.16)}
@@ -602,7 +602,7 @@
   .grp{margin-top:16px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-card);overflow:hidden;padding:0 16px 14px;box-shadow:var(--shadow)}
   .grp:first-child{margin-top:12px}
   .grp>h2{margin:0 -16px 14px;height:92px;padding:0 18px 14px;display:flex;align-items:flex-end;gap:10px;border-bottom:0;color:#fff;font-size:18px;font-weight:800;
-    background:linear-gradient(180deg,rgba(10,12,18,0) 15%,rgba(10,12,18,.62) 100%),#999 var(--img) center/cover}
+    background:linear-gradient(180deg,rgba(10,12,18,.04) 10%,rgba(10,12,18,.74) 100%),#999 var(--img) center/cover;text-shadow:0 1px 3px rgba(0,0,0,.4)}
   .grp>h2 small{margin-left:auto;font:500 12px var(--mono);color:rgba(255,255,255,.9)}
   .grid{gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
   .card{min-height:66px;background:var(--canvas);border:1px solid var(--line);border-left:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 12px}
@@ -659,7 +659,7 @@
     .hero .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));padding:12px 4px;border-radius:18px}
     .hero .ctr{padding:0 8px;min-width:0;align-items:center;text-align:center}
     .hero .ctr b{font-size:22px;line-height:26px}
-    .hero .ctr span{font-size:11px;white-space:normal;line-height:14px}
+    .hero .ctr span{font-size:11px;white-space:normal;word-break:keep-all;line-height:14px}
     .hero .upd{align-self:flex-start}
     .quick a{height:40px}
     .sec{margin-top:28px}
@@ -693,7 +693,7 @@
     <a class="brand" href="#">
       <span class="jm" aria-hidden="true">J</span>
       <span class="en">Juno Agent Hub</span><span class="ko">준오의 AI 허브</span>
-      <span class="crumb">도시 현황 / 에이전트 노선도</span>
+      <span class="crumb">에이전트 현황 · 접속 허브 · 작동현황</span>
     </a>
     <div class="nav-right">
       <a class="admin-btn" id="adminBtn" hidden href="#" target="_blank" rel="noopener" title="실행 시간·메일·접속 권한 관리 (내 구글 계정으로만 열림)">
@@ -1269,6 +1269,7 @@ $("#cats").addEventListener("click", e => {
   cat = b.dataset.cat;
   try { localStorage.setItem("hub:cat", cat); } catch {}
   render();
+  if (mq.matches) $("#secHub").scrollIntoView({ behavior:"smooth" });   // 휴대폰: 분류를 누르면 그 분류 목록으로 내려간다
 });
 $("#q").addEventListener("input", render);
 $("#refresh").addEventListener("click", () => refresh(true));
@@ -1387,10 +1388,10 @@ function renderMetro(all){
         if (!above && (isBot(g[n - 1]) || isBot(g[n + 1]))) above = true;   // 이웃 정거장의 이름표(아래)와 겹치지 않게
         const label = bot
           ? (() => { const w = Math.round([...r.a.name].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 7 : 13), 0) + 20);
-              return `<rect x="${x - w / 2}" y="${y + 13}" width="${w}" height="22" rx="2" fill="#1e3a2b"/><text class="tagt" x="${x}" y="${y + 28.5}" text-anchor="middle">${esc(r.a.name)}</text>`; })()
+              return `<rect x="${x - w / 2}" y="${y + 13}" width="${w}" height="22" rx="2" fill="#171a21"/><text class="tagt" x="${x}" y="${y + 28.5}" text-anchor="middle">${esc(r.a.name)}</text>`; })()
           : `<text class="slbl" x="${x}" y="${above ? y - 15 : y + 27}" text-anchor="middle">${esc(r.a.name)}</text>`;
         stations += `<g class="stn${sel ? " sel" : ""}" data-st="${r.k}" tabindex="0" role="button" aria-label="${esc(r.a.name)}, ${STATUS[r.i.s]}">
-          <circle class="ring" cx="${x}" cy="${y}" r="14" fill="none" stroke="#1e3a2b" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle class="ring" cx="${x}" cy="${y}" r="14" fill="none" stroke="#171a21" stroke-width="2" stroke-dasharray="3 3"/>
           ${r.i.s === "err" || r.i.live ? `<circle class="pulse" cx="${x}" cy="${y}" r="8" fill="${r.i.s === "err" ? "#d8432f" : "#3d6fd8"}"/>` : ""}
           <circle cx="${x}" cy="${y}" r="8" fill="${fill}" stroke="#1b1f1a" stroke-width="2.5"/>
           <circle cx="${x}" cy="${y}" r="22" fill="transparent"/>${label}</g>`;
@@ -1399,7 +1400,7 @@ function renderMetro(all){
     });
   }
   const term = ends.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fbf9f3" stroke="#1b1f1a" stroke-width="2"/>`).join("");
-  const hub = `<g aria-hidden="true"><rect x="470" y="206" width="180" height="108" rx="4" fill="#1e3a2b" stroke="#1b1f1a" stroke-width="2"/>
+  const hub = `<g aria-hidden="true"><rect x="470" y="206" width="180" height="108" rx="4" fill="#171a21" stroke="#1b1f1a" stroke-width="2"/>
     <rect x="470" y="206" width="180" height="108" rx="4" fill="url(#hubGrid)"/>
     <text x="560" y="248" text-anchor="middle" style="font:500 10.5px var(--mono);letter-spacing:.16em;fill:#c8e64c">CENTRAL STN.</text>
     <text x="560" y="276" text-anchor="middle" style="font:700 22px var(--mono);letter-spacing:.06em;fill:#fff">JUNO HUB</text>
