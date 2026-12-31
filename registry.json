@@ -123,6 +123,20 @@
    "url": "https://script.google.com/macros/s/AKfycbxmXZ-MVE1B8ZCfRQ9IrcmeHZRFQiBEeGksUXcFLgL9GHShMSD4p3T4h8xgcFLbmyNO_w/exec"
   },
   {
+   "name": "인도 여행 사진집",
+   "kind": "Photobook",
+   "icon": "book",
+   "cat": "생활",
+   "type": "web",
+   "desc": "2024~2025년 인도에서 찍은 사진을 지역별로 엮은 사진집. 목차와 촬영 지도, 모아보기로 넘겨 봅니다.",
+   "tags": [
+    "인도, 기억의 장면들",
+    "사진 188장"
+   ],
+   "url": "https://juno99zz-arkt.github.io/india-photobook/",
+   "repo": "india-photobook"
+  },
+  {
    "name": "나의 메모장",
    "kind": "Notes",
    "cat": "생활",
