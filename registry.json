@@ -153,6 +153,21 @@
    "repo": "hk-macau-photobook"
   },
   {
+   "name": "뉴욕 여행 사진집",
+   "kind": "Photobook",
+   "icon": "book",
+   "cat": "생활",
+   "type": "web",
+   "desc": "2026년 7월 뉴욕 여행 사진을 날짜 순서로 엮은 사진집. 목차와 촬영 지도, 모아보기로 넘겨 봅니다.",
+   "tags": [
+    "셋이 올려다본 여름",
+    "사진 234장",
+    "비밀번호 필요"
+   ],
+   "url": "https://juno99zz-arkt.github.io/newyork-photobook/",
+   "repo": "newyork-photobook"
+  },
+  {
    "name": "나의 메모장",
    "kind": "Notes",
    "cat": "생활",
